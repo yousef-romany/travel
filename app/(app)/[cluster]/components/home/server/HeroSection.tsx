@@ -19,28 +19,6 @@ export default async function HeroSection() {
         {/* Readability scrim: the text stays legible over any video frame */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/80" aria-hidden />
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center text-white sm:px-6 md:px-8">
-          {/* Trustpilot Badge */}
-          <Link 
-            href="https://www.trustpilot.com/review/zoeholidays.com" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="mb-6 animate-slide-up flex items-center gap-2.5 bg-black/30 hover:bg-black/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 transition-all shadow-xl group"
-          >
-            <div className="flex gap-0.5">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <div key={star} className="w-5 h-5 bg-[#00B67A] flex items-center justify-center rounded-[2px]">
-                  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5">
-                    <path d="M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z"/>
-                  </svg>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center gap-1.5 text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-              <span className="font-bold">4.8/5</span> 
-              <span className="text-white/60">|</span> 
-              <span>Trustpilot</span>
-            </div>
-          </Link>
 
           <h1 className="mb-4 max-w-4xl text-4xl font-bold leading-[1.08] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)] sm:mb-5 sm:text-5xl md:text-6xl lg:text-7xl">
             {cluster.heroTitle || t("home.heroTitle")}
