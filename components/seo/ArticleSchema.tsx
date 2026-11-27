@@ -9,6 +9,8 @@ interface ArticleSchemaProps {
     authorName?: string;
     url: string;
     keywords?: string[];
+    /** @id of the entity the article is about (e.g. a TouristAttraction). */
+    aboutId?: string;
 }
 
 export default function ArticleSchema({
@@ -20,6 +22,7 @@ export default function ArticleSchema({
     authorName = "ZoeHoliday Editorial Team",
     url,
     keywords = [],
+    aboutId,
 }: ArticleSchemaProps) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zoeholidays.com";
     const fullImageUrl = image.startsWith("http")
@@ -34,8 +37,9 @@ export default function ArticleSchema({
         "image": fullImageUrl,
         "datePublished": datePublished,
         "dateModified": dateModified || datePublished,
+        // The byline is the company's editorial team, not a person.
         "author": {
-            "@type": "Person",
+            "@type": "Organization",
             "name": authorName,
             "url": siteUrl,
         },
@@ -53,6 +57,7 @@ export default function ArticleSchema({
             "@id": `${siteUrl}${url}`,
         },
         "keywords": keywords.join(", "),
+        ...(aboutId && { "about": { "@id": aboutId } }),
     };
 
     return <JsonLd data={schema} />;

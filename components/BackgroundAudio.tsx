@@ -116,9 +116,10 @@ export default function BackgroundAudio() {
 
   return (
     <>
-      {/* Audio Controls */}
+      {/* Audio + scroll-to-top: desktop only. On phones the bottom of the screen
+          belongs to the sticky inquiry bar, so nothing floats over content. */}
       {showControls && (
-        <div className="fixed bottom-6 left-6 z-30 flex gap-3 flex-col">
+        <div className="fixed bottom-6 left-6 z-30 hidden flex-col gap-3 md:flex">
           {/* Scroll to Top Button */}
           {isVisible && (
             <Button

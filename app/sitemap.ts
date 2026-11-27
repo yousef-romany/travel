@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
-import axios from "axios";
+import { getAllPages } from "@/lib/strapi-all-pages";
+import { getClusters } from "@/lib/i18n/clusters";
+import { clusterPath } from "@/lib/i18n/config";
+import { isLocalizedFor } from "@/lib/i18n/localized";
 import {
   encodePath,
   eventPath,
@@ -57,13 +60,17 @@ interface Category {
   }>;
 }
 
+// Rebuild the sitemap hourly. Without this it is generated once at build time
+// and keeps listing URLs whose CMS slug has since changed.
+export const revalidate = 3600;
+
 // Update only when shared page content, metadata, or internal linking changes.
 const STATIC_PAGES_UPDATED = new Date("2026-10-07");
 const SITE = SITE_URL;
 
 async function getPrograms(): Promise<Program[]> {
   try {
-    const response = await axios.get(`${API_URL}/api/programs?populate=images`, {
+    const response = await getAllPages(`${API_URL}/api/programs?populate=images`, {
       headers: { Authorization: `Bearer ${API_TOKEN}` },
     });
     return response.data.data || [];
@@ -74,7 +81,7 @@ async function getPrograms(): Promise<Program[]> {
 
 async function getEvents(): Promise<Event[]> {
   try {
-    const response = await axios.get(`${API_URL}/api/events?populate=*`, {
+    const response = await getAllPages(`${API_URL}/api/events?populate=*`, {
       headers: { Authorization: `Bearer ${API_TOKEN}` },
     });
     return response.data.data || [];
@@ -85,7 +92,7 @@ async function getEvents(): Promise<Event[]> {
 
 async function getPlaceCategories(): Promise<Category[]> {
   try {
-    const response = await axios.get(
+    const response = await getAllPages(
       `${API_URL}/api/place-to-go-categories?populate[place_to_go_subcategories][populate][place_to_go_blogs]=true`,
       {
         headers: { Authorization: `Bearer ${API_TOKEN}` },
@@ -114,7 +121,7 @@ async function getPlaceCategories(): Promise<Category[]> {
 
 async function getInspirationCategories(): Promise<Category[]> {
   try {
-    const response = await axios.get(
+    const response = await getAllPages(
       `${API_URL}/api/inspire-categories?populate[inspire_subcategories][populate][inspire_blogs]=true`,
       {
         headers: { Authorization: `Bearer ${API_TOKEN}` },
@@ -141,7 +148,7 @@ async function getInspirationCategories(): Promise<Category[]> {
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+async function globalSitemap(): Promise<MetadataRoute.Sitemap> {
   const [programs, events, placeCategories, inspirationCategories] =
     await Promise.all([
       getPrograms(),
@@ -154,10 +161,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE}/programs`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/events`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
+    // /events is noindex while there are no active events (see events/page.tsx).
+    ...(events.some((e) => (e as { isActive?: boolean }).isActive !== false)
+      ? [{ url: `${SITE}/events`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly" as const, priority: 0.9 }]
+      : []),
     { url: `${SITE}/placesTogo`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/inspiration`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE}/plan-your-trip`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/promo-codes`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE}/about`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/contact`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },
@@ -279,3 +288,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...inspirationPages,
   ];
 }
+
+/**
+ * Every page in the global (unprefixed) cluster plus its copy in each active
+ * country cluster (/us/..., /de/...) that really has the page in its language
+ * (isLocalizedFor: an untranslated English copy under /de is left out, as it
+ * canonicalises to the global URL), each entry carrying the hreflang
+ * alternates (incl. x-default → unprefixed URL).
+ */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [entries, clusters] = await Promise.all([globalSitemap(), getClusters()]);
+  const site = SITE.replace(/\/+$/, "");
+  const out: MetadataRoute.Sitemap = [];
+  for (const entry of entries) {
+    if (!entry.url.startsWith(site)) {
+      out.push(entry);
+      continue;
+    }
+    const bare = entry.url.slice(site.length) || "/";
+    const urlFor = (slug: string) => {
+      const path = clusterPath(slug, bare);
+      return path === "/" ? site : `${site}${path}`;
+    };
+    const localized = (await Promise.all(clusters.map((c) => isLocalizedFor(c, bare)))).map(
+      (ok, i) => (ok ? clusters[i] : null)
+    ).filter((c): c is (typeof clusters)[number] => !!c);
+    const languages: Record<string, string> = { en: urlFor("global") };
+    for (const c of localized) if (!languages[c.hreflang]) languages[c.hreflang] = urlFor(c.slug);
+    languages["x-default"] = urlFor("global");
+    const alternates = localized.length ? { languages } : undefined;
+    out.push({ ...entry, url: urlFor("global"), ...(alternates && { alternates }) });
+    for (const c of localized) {
+      out.push({ ...entry, url: urlFor(c.slug), priority: entry.priority ? Math.max(0.1, entry.priority - 0.1) : entry.priority, alternates });
+    }
+  }
+  return out;
+}
+

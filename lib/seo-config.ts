@@ -11,7 +11,7 @@ export const BUSINESS = {
   name: SITE_NAME,
   email: "info@zoeholidays.com",
   telephone: "+201555100961",
-  locality: "Cairo",
+  locality: "Luxor",
   country: "EG",
 } as const;
 

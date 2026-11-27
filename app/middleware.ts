@@ -1,36 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-// Routes that require authentication
-const PROTECTED_ROUTES = [
-  '/dashboard',
-  '/me',
-  '/invoices',
-  '/edit-profile',
-  '/booking',
-  '/wishlist',
-  '/complete-profile',
-]
-
-// Routes that should redirect to /me if already authenticated
-const AUTH_ONLY_ROUTES = ['/login', '/signup']
-
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
-  const token = request.cookies.get('authToken')?.value
-
-  // ✅ AUTH-01: Protect routes — redirect to login if not authenticated
-  const isProtected = PROTECTED_ROUTES.some((r) => pathname.startsWith(r))
-  if (isProtected && !token) {
-    const loginUrl = new URL('/login', request.url)
-    loginUrl.searchParams.set('redirect', pathname)
-    return NextResponse.redirect(loginUrl)
-  }
-
-  // ✅ Redirect already-logged-in users away from login/signup
-  if (token && AUTH_ONLY_ROUTES.some((r) => pathname.startsWith(r))) {
-    return NextResponse.redirect(new URL('/me', request.url))
-  }
-
   // ✅ CSP Configuration — nonce-based for scripts
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
 

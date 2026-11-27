@@ -23,8 +23,41 @@ const noindexRoutes = [
   "/placesTogo/services-demo",
 ];
 
+// Country sites (clusters) prefix every page: /de/compare, /us/login...
+const CLUSTER_PREFIX = "/:cluster([a-z]{2,8}(?:-[a-z]{2,8})?)";
+const withClusterVariants = <T extends { source: string; destination?: string }>(rules: T[]): T[] => [
+  ...rules,
+  ...rules.map((rule) => ({
+    ...rule,
+    source: `${CLUSTER_PREFIX}${rule.source}`,
+    ...(rule.destination !== undefined && {
+      destination: rule.destination === "/" ? "/:cluster" : `/:cluster${rule.destination}`,
+    }),
+  })),
+];
+
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.instagram.com https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://dashboard.zoeholidays.com https://*.google-analytics.com https://www.googletagmanager.com https://graph.instagram.com https://*.cdninstagram.com https://*.fbcdn.net https://res.cloudinary.com https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com",
+  "media-src 'self' blob: data: https:",
+  "frame-src 'self' https://www.google.com https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://www.paypal.com https://www.sandbox.paypal.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   turbopack: {},
+  // Bundle next-mdx-remote with the app's React so blog bodies can be
+  // compiled and rendered on the server (as an external package it loads a
+  // second React copy and server rendering fails).
+  transpilePackages: ["next-mdx-remote"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
@@ -62,7 +95,7 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
-      ...noindexRoutes.map((source) => ({
+      ...withClusterVariants(noindexRoutes.map((source) => ({ source }))).map(({ source }) => ({
         source,
         headers: [
           {
@@ -92,10 +125,7 @@ const nextConfig: NextConfig = {
             key: "X-Content-Type-Options",
             value: "nosniff"
           },
-          {
-            key: "X-XSS-Protection",
-            value: "1; mode=block"
-          },
+          // (No X-XSS-Protection: browsers dropped the XSS auditor; the CSP below replaces it.)
           {
             key: "Referrer-Policy",
             value: "origin-when-cross-origin"
@@ -104,15 +134,19 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()"
           },
-          // CORS for Strapi
+          // Content Security Policy, report-only for now: violations show in
+          // the browser console without blocking anything. Switch the key to
+          // "Content-Security-Policy" once the console is clean on every page.
+          // (No nonce on purpose: the ISR/static pages cannot carry a
+          // per-request nonce, so a nonce-based policy would block Next's own
+          // inline scripts. app/middleware.ts never ran because it is not in
+          // the project root.)
           {
-            key: "Access-Control-Allow-Origin",
-            value: process.env.NODE_ENV === "production" ? "https://zoeholidays.com" : "http://localhost:3000"
+            key: "Content-Security-Policy-Report-Only",
+            value: CONTENT_SECURITY_POLICY,
           },
-          {
-            key: "Access-Control-Allow-Credentials",
-            value: "true"
-          },
+          // (CORS headers are only needed on /api, see the next rule; pages are
+          // same-origin.)
         ],
       },
       {
@@ -147,16 +181,23 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        // Cache JavaScript and CSS
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      // Cache JavaScript and CSS for a year, but only in production, where
+      // their file names change with every build. The dev server reuses the
+      // same names after edits, so a year-long cache there left browsers on
+      // stale CSS (pages looked broken until a hard refresh).
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/_next/static/:path*",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=31536000, immutable",
+                },
+              ],
+            },
+          ]
+        : []),
     ];
   },
 
@@ -171,13 +212,44 @@ const nextConfig: NextConfig = {
 
   // SEO: resolve duplicate terms pages - /terms is the redundant copy
   async redirects() {
-    return [
+    return withClusterVariants([
       {
         source: "/terms",
         destination: "/terms-and-conditions",
         permanent: true,
       },
-    ];
+      // The CMS slug of this program changed after the live sitemap was built;
+      // keep the old URL (listed in the sitemap, possibly indexed) working.
+      {
+        source: "/programs/10-days-royal-egypt-experience-nile-cruise-and-red-sea",
+        destination: "/programs/10-days-royal-egypt-experience-nile-cruise-and-red-sea-1",
+        permanent: true,
+      },
+      // The site has no accounts any more (inquiry-based). Old account URLs
+      // go home; trip-planning URLs go to the inquiry form.
+      // Internal links page that should never have been public.
+      { source: "/seo-dashboard", destination: "/", permanent: true },
+      // Developer demo that was publicly reachable.
+      { source: "/placesTogo/services-demo", destination: "/placesTogo", permanent: true },
+      ...[
+        "/login",
+        "/signup",
+        "/forgot-password",
+        "/reset-password",
+        "/complete-profile",
+        "/edit-profile",
+        "/email-confirmation",
+        "/wishlist",
+        "/dashboard",
+        "/me",
+        "/invoices",
+        "/invoices/:path*",
+        "/invoice-demo",
+      ].map((source) => ({ source, destination: "/", permanent: true })),
+      { source: "/plan-your-trip", destination: "/contact", permanent: true },
+      { source: "/plan-your-trip/:path*", destination: "/contact", permanent: true },
+      { source: "/book-custom-trip/:path*", destination: "/contact", permanent: true },
+    ]);
   },
 };
 

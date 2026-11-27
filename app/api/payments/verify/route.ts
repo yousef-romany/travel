@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers'
 import { NextRequest, NextResponse } from 'next/server'
 
 // STRAPI_TOKEN is server-only (no NEXT_PUBLIC_ prefix) — never sent to browser
@@ -7,13 +6,8 @@ const STRAPI_TOKEN = process.env.STRAPI_TOKEN || ''
 
 export async function POST(req: NextRequest) {
   try {
-    const cookieStore = await cookies()
-    const userToken = cookieStore.get('authToken')?.value
-
-    if (!userToken) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
+    // Guests can book: the site has no accounts. Strapi re-prices the
+    // booking itself and verifies the PayPal order before saving anything.
     const body = await req.json()
 
     // ✅ SECURITY: Validate required fields before forwarding to Strapi
@@ -38,7 +32,7 @@ export async function POST(req: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${STRAPI_TOKEN || userToken}`,
+        ...(STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {}),
       },
       body: JSON.stringify(body),
     })

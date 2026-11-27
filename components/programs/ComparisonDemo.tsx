@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { GitCompare, Star, Clock, DollarSign, MapPin, Plus, Check, AlertCircle } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProgramsList } from "@/fetch/programs";

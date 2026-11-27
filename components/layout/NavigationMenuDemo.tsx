@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import { cn, getImageUrl } from "@/lib/utils";
 import { inspireCategoryPath, placeCategoryPath } from "@/lib/links";
 import {
@@ -17,6 +17,7 @@ import { InspirationCategoryData } from "@/type/inspiration";
 import { Skeleton } from "../ui/skeleton";
 import ProgressiveImage from "../ProgressiveImage";
 import { Sparkles, MapPin } from "lucide-react";
+import { useClusterPath, useT } from "@/components/ClusterProvider";
 
 const ScrollProgressBar = ({ containerRef }: { containerRef: React.RefObject<HTMLUListElement | null> }) => {
   const [scrollProgress, setScrollProgress] = React.useState(0);
@@ -95,7 +96,7 @@ const InspiredMenuContent = ({ categories }: { categories: InspirationCategoryDa
               </div>
             </ListItem>
           ))
-          : "No Data found."}
+          : <NoData />}
       </ul>
     </div>
   );
@@ -143,7 +144,7 @@ const PlacesToGoMenuContent = ({ categories }: { categories: InspirationCategory
               </div>
             </ListItem>
           ))
-          : "No Data found."}
+          : <NoData />}
       </ul>
     </div>
   );
@@ -157,13 +158,14 @@ export function NavigationMenuDemo({
   categories,
   placesTogCategorie,
 }: MenuProps) {
+  const t = useT();
   return (
     <NavigationMenu className="md:block hidden">
       <NavigationMenuList className="gap-2">
         <NavigationMenuItem>
           <NavigationMenuTrigger className="text-[1.05rem] text-foreground/90 font-medium hover:text-primary transition-all duration-300 group bg-transparent hover:bg-primary/5 data-[state=open]:bg-primary/5">
             <Sparkles className="w-4 h-4 mr-2 group-hover:text-amber-500 transition-colors duration-300" />
-            Be inspired
+            {t("nav.beInspired")}
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <InspiredMenuContent categories={categories} />
@@ -172,21 +174,21 @@ export function NavigationMenuDemo({
         <NavigationMenuItem>
           <NavigationMenuTrigger className="text-[1.05rem] text-foreground/90 font-medium hover:text-primary transition-all duration-300 group bg-transparent hover:bg-primary/5 data-[state=open]:bg-primary/5">
             <MapPin className="w-4 h-4 mr-2 group-hover:text-emerald-500 transition-colors duration-300" />
-            Places to go
+            {t("nav.placesToGo")}
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <PlacesToGoMenuContent categories={placesTogCategorie} />
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <Link href="/plan-your-trip" legacyBehavior passHref>
+          <Link href="/contact" legacyBehavior passHref>
             <NavigationMenuLink
               className={cn(
                 "text-[1.05rem] text-foreground/90 font-medium hover:text-primary transition-all duration-300 group bg-transparent hover:bg-primary/5",
                 navigationMenuTriggerStyle()
               )}
             >
-              Plan Your Trip
+              {t("nav.planTrip")}
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
@@ -198,7 +200,7 @@ export function NavigationMenuDemo({
                 navigationMenuTriggerStyle()
               )}
             >
-              <span className="relative z-10">Programs</span>
+              <span className="relative z-10">{t("nav.programs")}</span>
               <span className="absolute inset-0 bg-gradient-to-r from-primary/10 to-amber-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-gradient-to-r from-primary to-amber-600 rounded-full animate-pulse" />
             </NavigationMenuLink>
@@ -212,7 +214,7 @@ export function NavigationMenuDemo({
                 navigationMenuTriggerStyle()
               )}
             >
-              Events
+              {t("nav.events")}
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
@@ -224,7 +226,7 @@ export function NavigationMenuDemo({
                 navigationMenuTriggerStyle()
               )}
             >
-              About
+              {t("nav.about")}
             </NavigationMenuLink>
           </Link>
         </NavigationMenuItem>
@@ -236,12 +238,14 @@ export function NavigationMenuDemo({
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
+>(({ className, title, children, href, ...props }, ref) => {
+  const localize = useClusterPath();
   return (
     <li className="list-none">
       <NavigationMenuLink asChild>
         <a
           ref={ref}
+          href={href ? localize(href) : href}
           className={cn(
             "block select-none space-y-2 rounded-xl p-3 leading-none no-underline outline-none transition-all duration-300 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground group relative overflow-hidden",
             className
@@ -264,3 +268,8 @@ ListItem.displayName = "ListItem";
 /*
 Blink MacSystemFont
 */
+
+function NoData() {
+  const t = useT();
+  return <>{t("nav.noData")}</>;
+}

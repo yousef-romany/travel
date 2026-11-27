@@ -1,7 +1,32 @@
 import type { GroupTier } from "@/lib/tiered-pricing";
+import type { PackageRate, PricingSeason, PackageType } from "@/lib/package-pricing";
+
+/** Hotel included in the tour price for one package. */
+export interface AccommodationOption {
+  id?: number;
+  packageType: PackageType;
+  hotelName: string;
+  city?: string | null;
+  stars?: number | null;
+  nights?: number | null;
+  roomType?: string | null;
+  boardBasis?: string | null;
+  description?: string | null;
+  image?: Media | null;
+}
+
+export interface PackagePricingFields {
+  package_rates?: PackageRate[] | null;
+  seasonal_prices?: PricingSeason[] | null;
+  accommodations?: AccommodationOption[] | null;
+}
 
 export interface ContentStep {
   title: string;
+  /** Steps are Places to Go articles: their slug and body. */
+  slug?: string;
+  documentId?: string;
+  details?: string;
   imageUrl?: string;
   image?: Media;
   price?: number;
@@ -21,7 +46,7 @@ export interface ContentStep {
   }[];
 }
 
-export interface dataTypeCardTravel {
+export interface dataTypeCardTravel extends PackagePricingFields {
   Location?: string;
   content_steps?: ContentStep[];
   createdAt?: string;

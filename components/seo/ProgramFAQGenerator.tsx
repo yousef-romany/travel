@@ -1,5 +1,6 @@
 import { dataTypeCardTravel } from "@/type/programs";
 import FAQSchema from "./FAQSchema";
+import { programOffer } from "@/lib/program-offer";
 
 interface FAQ {
     question: string;
@@ -44,15 +45,15 @@ export function generateProgramFAQs(program: dataTypeCardTravel): FAQ[] {
         });
     }
 
-    // Question 3: Price
-    if (program.price) {
+    // Question 3: Price (same "from $X" as the booking card and the schema)
+    const offer = programOffer(program);
+    if (offer) {
+        const variable = offer.highPrice > offer.lowPrice;
         faqs.push({
             question: `What is the price of the ${programTitle} tour?`,
-            answer: `The ${programTitle} tour is priced at $${Number(
-                program.price
-            ).toFixed(
-                2
-            )} per person. This price includes all the services and experiences mentioned in the tour package. Contact us for group discounts or special offers.`,
+            answer: variable
+                ? `The ${programTitle} tour starts from $${offer.lowPrice.toFixed(0)} per person. The exact price depends on the package, accommodation, group size and travel dates. Contact us for a quote for your group.`
+                : `The ${programTitle} tour is priced at $${offer.lowPrice.toFixed(2)} per person. This price includes all the services and experiences mentioned in the tour package. Contact us for group discounts or special offers.`,
         });
     }
 

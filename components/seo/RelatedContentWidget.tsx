@@ -6,7 +6,7 @@
 
 'use client';
 
-import Link from 'next/link';
+import Link from "@/components/ClusterLink";
 import Image from 'next/image';
 import { generateRelatedLinks, type RelatedLink } from '@/lib/internal-linking';
 

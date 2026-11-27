@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import axios from 'axios';
+import { withClusterUrls } from "@/lib/i18n/sitemap-xml";
+import { getAllPages } from "@/lib/strapi-all-pages";
 import { encodePath, placeBlogPath, programPath } from '@/lib/links';
 
 const API_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'https://dashboard.zoeholidays.com';
@@ -28,7 +29,7 @@ interface PlaceImage {
 
 async function getPrograms(): Promise<ProgramImage[]> {
   try {
-    const response = await axios.get(`${API_URL}/api/programs?populate=images`, {
+    const response = await getAllPages(`${API_URL}/api/programs?populate=images`, {
       headers: { Authorization: `Bearer ${API_TOKEN}` },
     });
     return response.data.data || [];
@@ -45,7 +46,7 @@ async function getPrograms(): Promise<ProgramImage[]> {
  */
 async function getPlaces(): Promise<PlaceImage[]> {
   try {
-    const response = await axios.get(
+    const response = await getAllPages(
       `${API_URL}/api/place-to-go-categories?populate[place_to_go_subcategories][populate][place_to_go_blogs][populate][image]=true`,
       { headers: { Authorization: `Bearer ${API_TOKEN}` } },
     );
@@ -126,7 +127,7 @@ export async function GET() {
 
   xml += '</urlset>';
 
-  return new NextResponse(xml, {
+  return new NextResponse(await withClusterUrls(xml, SITE_URL), {
     headers: {
       'Content-Type': 'application/xml',
       'Cache-Control': 'public, max-age=3600, s-maxage=3600',

@@ -22,7 +22,9 @@ import {
 import CardCategory from "./CardCategory";
 import { InspirationCategoryData } from "@/type/inspiration";
 import { ScrollArea } from "../ui/scroll-area";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
+import { useT } from "@/components/ClusterProvider";
+import ClusterSwitcher from "@/components/ClusterSwitcher";
 import { getImageUrl } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 
@@ -34,6 +36,7 @@ interface MenuProps {
 const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
   const [comparisonCount, setComparisonCount] = useState(0);
   const [open, setOpen] = useState(false);
+  const t = useT();
   const currentYear = new Date().getFullYear();
 
   useEffect(() => {
@@ -72,13 +75,14 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
       >
         <div className="flex flex-col h-full">
           <SheetHeader className="p-6 pb-2 border-b border-border/10">
-            <SheetTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent text-left">
+            <SheetTitle className="text-2xl font-bold text-brand-gradient text-left">
               Explore
             </SheetTitle>
           </SheetHeader>
 
           <ScrollArea className="flex-1 px-4 py-4">
             <div className="space-y-4">
+              <ClusterSwitcher className="px-3" />
               <div className="space-y-2">
                 <Link
                   href="/programs"
@@ -89,12 +93,12 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                     <Calendar className="h-4 w-4 text-green-600" />
                   </div>
                   <span className="text-base font-medium group-hover:text-green-600 transition-colors">
-                    Programs
+                    {t("nav.programs")}
                   </span>
                 </Link>
 
                 <Link
-                  href="/plan-your-trip"
+                  href="/contact"
                   className="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-500/5 transition-all group border border-transparent hover:border-blue-500/10"
                   onClick={handleLinkClick}
                 >
@@ -102,7 +106,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                     <Compass className="h-4 w-4 text-blue-600" />
                   </div>
                   <span className="text-base font-medium group-hover:text-blue-600 transition-colors">
-                    Plan Your Trip
+                    {t("nav.planTrip")}
                   </span>
                 </Link>
               </div>
@@ -120,7 +124,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                         <MapPin className="h-4 w-4 text-amber-600" />
                       </div>
                       <span className="text-base font-semibold">
-                        Places To Go
+                        {t("nav.placesToGo")}
                       </span>
                     </div>
                   </AccordionTrigger>
@@ -168,7 +172,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                     <GitCompare className="h-4 w-4 text-orange-600" />
                   </div>
                   <span className="text-base font-medium group-hover:text-orange-600 transition-colors flex-1">
-                    Compare Programs
+                    {t("nav.compare")}
                   </span>
                   {comparisonCount > 0 && (
                     <Badge
@@ -191,7 +195,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                         <Sparkles className="h-4 w-4 text-primary" />
                       </div>
                       <span className="text-base font-semibold">
-                        Be Inspired
+                        {t("nav.beInspired")}
                       </span>
                     </div>
                   </AccordionTrigger>
@@ -242,7 +246,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                     <Calendar className="h-4 w-4 text-purple-600" />
                   </div>
                   <span className="text-base font-medium group-hover:text-purple-600 transition-colors">
-                    Events
+                    {t("nav.events")}
                   </span>
                 </Link>
 
@@ -255,7 +259,7 @@ const Menu = ({ categories, placesTogCategorie }: MenuProps) => {
                     <Info className="h-4 w-4 text-teal-600" />
                   </div>
                   <span className="text-base font-medium group-hover:text-teal-600 transition-colors">
-                    About
+                    {t("nav.about")}
                   </span>
                 </Link>
               </div>

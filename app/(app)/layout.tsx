@@ -1,18 +1,12 @@
-import Footer from "@/components/layout/Footer";
-import QuickProgramsButton from "@/components/programs/QuickProgramsButton";
-
-export default function RootLayout({
+/**
+ * Pages live under app/(app)/[cluster]/ (country sites such as /de/...;
+ * unprefixed URLs are rewritten to the "global" cluster by proxy.ts). The
+ * navbar, footer and cluster context are in [cluster]/layout.tsx.
+ */
+export default function AppGroupLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-1 w-full">
-        {children}
-      </main>
-      <Footer />
-      <QuickProgramsButton />
-    </div>
-  );
+  return children;
 }

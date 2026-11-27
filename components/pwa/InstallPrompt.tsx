@@ -127,7 +127,7 @@ export function InstallPrompt() {
             <Card className="border-2 border-primary/20 shadow-2xl bg-card/95 backdrop-blur-xl rounded-2xl">
               <CardContent className="p-6">
                 <div className="flex justify-between items-start mb-4">
-                  <h3 className="text-xl font-bold bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent">Install on iOS</h3>
+                  <h3 className="text-xl font-bold text-brand-gradient">Install on iOS</h3>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -220,7 +220,7 @@ export function InstallPrompt() {
               </div>
 
               <div className="flex-1">
-                <h3 className="text-lg font-bold mb-1 bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent">Install ZoeHoliday</h3>
+                <h3 className="text-lg font-bold mb-1 text-brand-gradient">Install ZoeHoliday</h3>
                 <p className="text-sm text-muted-foreground">
                   Get instant access to Egypt's best tours with one tap
                 </p>

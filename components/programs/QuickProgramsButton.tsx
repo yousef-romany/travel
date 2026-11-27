@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Ticket, X, Compass, Calendar, MapPin, GitCompare } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function QuickProgramsButton() {
@@ -31,7 +31,7 @@ export default function QuickProgramsButton() {
                                     <Compass className="h-5 w-5" />
                                 </Button>
                             </Link>
-                            <Link href="/plan-your-trip" className="group">
+                            <Link href="/contact" className="group">
                                 <Button
                                     size="icon"
                                     className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary/90 to-amber-600/90 hover:from-primary hover:to-amber-600 shadow-lg shadow-primary/20 transition-all hover:scale-110"

@@ -6,7 +6,7 @@ import { type ThemeProviderProps } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 // Configure QueryClient with consistent defaults
-const queryClient = new QueryClient({
+const makeQueryClient = () => new QueryClient({
   defaultOptions: {
     queries: {
       // Data is considered fresh for 5 minutes
@@ -36,7 +36,17 @@ const queryClient = new QueryClient({
   },
 });
 
+// One client per browser tab, but a fresh one for every server render: a
+// module-level client is shared by all visitors during SSR, so one request's
+// data (e.g. the German program list of /de) leaked into another's page.
+let browserQueryClient: QueryClient | undefined;
+function getQueryClient() {
+  if (typeof window === "undefined") return makeQueryClient();
+  return (browserQueryClient ??= makeQueryClient());
+}
+
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+  const [queryClient] = React.useState(getQueryClient);
   return (
     <QueryClientProvider client={queryClient}>
       <NextThemesProvider {...props}>{children}</NextThemesProvider>

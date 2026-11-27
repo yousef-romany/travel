@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, MessageCircle, Calendar, Mail, MapPin } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import { trackCTA, trackWhatsAppBooking } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -205,7 +205,7 @@ export function PlanTripCTA({ size = "lg", fullWidth = false, className, locatio
         <CTAButton
             variant="primary"
             size={size}
-            href="/plan-your-trip"
+            href="/contact"
             fullWidth={fullWidth}
             className={className}
             icon={<Calendar className="w-5 h-5" />}

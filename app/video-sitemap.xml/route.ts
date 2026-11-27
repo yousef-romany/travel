@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import axios from 'axios';
+import { withClusterUrls } from "@/lib/i18n/sitemap-xml";
+import { getAllPages } from "@/lib/strapi-all-pages";
 import { programPath } from '@/lib/links';
 import { DEFAULT_OG_IMAGE, plainText } from '@/lib/seo-config';
 
@@ -37,7 +38,7 @@ const encodePath = (path: string) =>
 
 async function getPrograms(): Promise<Program[]> {
   try {
-    const response = await axios.get(`${API_URL}/api/programs?populate=images&pagination[limit]=100`, {
+    const response = await getAllPages(`${API_URL}/api/programs?populate=images&pagination[limit]=100`, {
       headers: {
         Authorization: `Bearer ${API_TOKEN}`,
       },
@@ -101,7 +102,7 @@ export async function GET() {
   ${videoEntries}
 </urlset>`;
 
-  return new NextResponse(sitemap, {
+  return new NextResponse(await withClusterUrls(sitemap, SITE_URL), {
     headers: {
       'Content-Type': 'application/xml',
       'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',

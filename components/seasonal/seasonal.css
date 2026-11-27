@@ -1,0 +1,562 @@
+:root {
+  --art-xmas-hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 44'%3E %3Cdefs%3E %3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ef4b4b'/%3E%3Cstop offset='.55' stop-color='%23c41e1e'/%3E%3Cstop offset='1' stop-color='%237d0f12'/%3E%3C/linearGradient%3E %3CradialGradient id='w' cx='.38' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23f1f4f8'/%3E%3Cstop offset='1' stop-color='%23cfd8e3'/%3E%3C/radialGradient%3E %3C/defs%3E %3Cpath d='M9 32C10 16 22 5 35 6c7 .5 11 6 12 14-3-4-7-5.5-10.5-3.5C34 22 30 28 26 32Z' fill='url(%23r)'/%3E %3Cpath d='M15 15c6-5 13-6.5 19-5' stroke='%23ff9a8f' stroke-width='2.2' fill='none' opacity='.5' stroke-linecap='round'/%3E %3Cpath d='M26 31c3-4 6-9 8-14' stroke='%235e0a0c' stroke-width='1.5' fill='none' opacity='.35'/%3E %3Crect x='4' y='29' width='31' height='10' rx='5' fill='url(%23w)'/%3E %3Cpath d='M7 31.5h25' stroke='%23ffffff' stroke-width='1.2' opacity='.9' stroke-linecap='round'/%3E %3Ccircle cx='46.5' cy='21' r='5' fill='url(%23w)'/%3E %3C/svg%3E");
+  --art-xmas-snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E %3Cpath d='M0 5C8 1 16 2 24 3s16-3 26-1 18 2 28 0 20-2 30 1 20-3 30-1 18 3 28 1 14-1 22 1 12 2 12 2v3c-3 0-5 0-6 3s-3 3-4 0-2-3-5-3h-46c-3 0-5 1-5.5 4s-3 3-3.5 0-2-4-5-4H62c-3 0-4 1-4.5 3.5s-2.5 2.5-3 0-1.5-3.5-4.5-3.5H0Z' fill='%23ffffff'/%3E %3C/svg%3E");
+  --art-xmas-bauble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 50'%3E %3Cdefs%3E %3CradialGradient id='g' cx='.34' cy='.32' r='.78'%3E%3Cstop offset='0' stop-color='%23ff7a7a'/%3E%3Cstop offset='.45' stop-color='%23d32424'/%3E%3Cstop offset='1' stop-color='%235e0a0c'/%3E%3C/radialGradient%3E %3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%237a5a12'/%3E%3Cstop offset='.5' stop-color='%23f4d27a'/%3E%3Cstop offset='1' stop-color='%237a5a12'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath d='M16 0v10' stroke='%23d9b867' stroke-width='1.1'/%3E %3Cpath d='M13.5 8.5a2.5 2.5 0 0 1 5 0' fill='none' stroke='%23d9b867' stroke-width='1.1'/%3E %3Crect x='11' y='9' width='10' height='6' rx='1.6' fill='url(%23c)'/%3E %3Ccircle cx='16' cy='32' r='15' fill='url(%23g)'/%3E %3Cpath d='M2.5 30q13.5 6 27 0' stroke='%23f4d27a' stroke-width='1.5' fill='none'/%3E %3Cpath d='M3.5 36q12.5 5 25 0' stroke='%23f4d27a' stroke-width='.9' fill='none' opacity='.75'/%3E %3Cg fill='%23fff2c4'%3E%3Ccircle cx='9' cy='33' r='.9'/%3E%3Ccircle cx='16' cy='34.6' r='.9'/%3E%3Ccircle cx='23' cy='33' r='.9'/%3E%3C/g%3E %3Cellipse cx='10.5' cy='25' rx='4.2' ry='2.6' fill='%23ffffff' opacity='.55' transform='rotate(-35 10.5 25)'/%3E %3C/svg%3E");
+  --art-xmas-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E %3Cdefs%3E %3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234caf50'/%3E%3Cstop offset='1' stop-color='%231b5e20'/%3E%3C/linearGradient%3E %3CradialGradient id='b' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23ff8a80'/%3E%3Cstop offset='.5' stop-color='%23d32f2f'/%3E%3Cstop offset='1' stop-color='%237f0000'/%3E%3C/radialGradient%3E %3C/defs%3E %3Cpath d='M24 18C18 7 6 6 2 13c4-.4 5 3 9 2-.5 4 3 6 6 4 1 3 5 3 7-1Z' fill='url(%23l)'/%3E %3Cpath d='M24 18c6-11 18-12 22-5-4-.4-5 3-9 2 .5 4-3 6-6 4-1 3-5 3-7-1Z' fill='url(%23l)'/%3E %3Cpath d='M24 18C17 12 10 11 5 12.5M24 18c7-6 14-7 19-5.5' stroke='%23a5d6a7' stroke-width='.8' fill='none' opacity='.6'/%3E %3Ccircle cx='20.5' cy='20' r='3.6' fill='url(%23b)'/%3E %3Ccircle cx='27.5' cy='20' r='3.6' fill='url(%23b)'/%3E %3Ccircle cx='24' cy='25.5' r='3.6' fill='url(%23b)'/%3E %3Cg fill='%23ffffff' opacity='.7'%3E%3Ccircle cx='19.5' cy='18.8' r='.9'/%3E%3Ccircle cx='26.5' cy='18.8' r='.9'/%3E%3Ccircle cx='23' cy='24.3' r='.9'/%3E%3C/g%3E %3C/svg%3E");
+  --art-xmas-drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E %3Cdefs%3E %3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23dde8f3'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath d='M0 58C80 30 150 40 230 52s140-26 240-18 150 32 250 24 160-34 260-26 130 26 220 18V90H0Z' fill='%23eef4fb' opacity='.8'/%3E %3Cpath d='M0 66C90 42 170 52 260 60s150-22 250-16 160 26 250 20 170-28 260-22 110 18 180 14V90H0Z' fill='url(%23s)'/%3E %3Cg fill='%23ffffff' opacity='.9'%3E%3Ccircle cx='140' cy='56' r='1.4'/%3E%3Ccircle cx='420' cy='50' r='1.2'/%3E%3Ccircle cx='690' cy='60' r='1.5'/%3E%3Ccircle cx='980' cy='52' r='1.2'/%3E%3C/g%3E %3C/svg%3E");
+  --art-xmas-sleigh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 70'%3E %3Cg fill='%23fff4d6'%3E %3Cg id='d'%3E %3Cpath d='M6 30c2-6 10-8 18-7l6-6h3l-2 5c2 1 3 3 2 5h-4c-2 2-3 5-3 8l-2 6h-2l1-6h-7l-4 6h-2l2-7c-4 0-6-1-6-4Z'/%3E %3Cpath d='M30 17l-2-6M29 14l-3-2M31 17l2-6M32 14l3-2' stroke='%23fff4d6' stroke-width='1.3' stroke-linecap='round'/%3E %3C/g%3E %3Cuse href='%23d' x='44' y='-3'/%3E %3Cuse href='%23d' x='88' y='2'/%3E %3Cpath d='M136 40c0-10 9-15 19-13h30c8 0 12 6 10 14l-49 2c-6 0-10-1-10-3Z'/%3E %3Ccircle cx='166' cy='17' r='4.5'/%3E %3Cpath d='M159 27c0-6 14-6 14 0Z'/%3E %3Cpath d='M161 14l9-4-2 6Z'/%3E %3Ccircle cx='182' cy='22' r='6.5'/%3E %3C/g%3E %3Cpath d='M132 48h56c8 0 10-6 6-9' stroke='%23f4d27a' stroke-width='2' fill='none' stroke-linecap='round'/%3E %3Cpath d='M33 27c35 6 70 6 104 10' stroke='%23f4d27a' stroke-width='.9' fill='none' opacity='.8'/%3E %3Cg fill='%23f4d27a'%3E%3Ccircle cx='204' cy='38' r='1.5'/%3E%3Ccircle cx='216' cy='42' r='1.1'/%3E%3Ccircle cx='229' cy='37' r='.9'/%3E%3Ccircle cx='242' cy='44' r='.7'/%3E%3Ccircle cx='252' cy='40' r='.5'/%3E%3C/g%3E %3C/svg%3E");
+  --art-xmas-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E %3Crect x='3' y='9' width='18' height='12' rx='1.5' fill='%23f4d27a'/%3E %3Crect x='2' y='6.5' width='20' height='4' rx='1' fill='%23ffe9a8'/%3E %3Crect x='10.5' y='6.5' width='3' height='14.5' fill='%23c41e1e'/%3E %3Cpath d='M12 6.5C9 2 5 3.5 7 6.5M12 6.5c3-4.5 7-3 5 0' stroke='%23c41e1e' stroke-width='1.6' fill='none'/%3E %3C/svg%3E");
+  --art-ram-fanous-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 86'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236e500f'/%3E%3Cstop offset='.5' stop-color='%23f3d27a'/%3E%3Cstop offset='1' stop-color='%236e500f'/%3E%3C/linearGradient%3E %3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23fffbe6'/%3E%3Cstop offset='.4' stop-color='%23ffd257'/%3E%3Cstop offset='1' stop-color='%23ff9800' stop-opacity='0'/%3E%3C/radialGradient%3E %3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d62f2f'/%3E%3Cstop offset='1' stop-color='%237f0d0d'/%3E%3C/linearGradient%3E %3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e88e5'/%3E%3Cstop offset='1' stop-color='%230b3d7a'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='20' cy='4' r='3' fill='none' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M20 7v4' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M11 19Q20 5 29 19Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='11' r='1.4' fill='%23fff1c1'/%3E %3Crect x='8.5' y='19' width='23' height='3' rx='1' fill='url(%23b)'/%3E %3Cpath d='M10 22h20l3.5 8h-27Z' fill='url(%23b)'/%3E %3Cpath d='M6.5 30h27l-3.2 26H9.7Z' fill='url(%23g1)'/%3E %3Cpath d='M15.2 30h9.6l-.9 26h-7.8Z' fill='url(%23g2)'/%3E %3Cellipse cx='20' cy='43' rx='9' ry='13' fill='url(%23glow)'/%3E %3Cpath d='M6.5 30h27M7.6 38.5h24.8M8.6 47.5h22.8M9.7 56h20.6' stroke='url(%23b)' stroke-width='1.3'/%3E %3Cpath d='M15.2 30l1 26M24.8 30l-1 26' stroke='url(%23b)' stroke-width='1.1'/%3E %3Cg fill='none' stroke='%23ffe08a' stroke-width='.6' opacity='.7'%3E%3Cpath d='M10 34l2.5 2.5L10 39M30 34l-2.5 2.5L30 39M11 51l2-2 2 2M29 51l-2-2-2 2'/%3E%3C/g%3E %3Cpath d='M9.7 56h20.6l-4 7.5H13.7Z' fill='url(%23b)'/%3E %3Cpath d='M14 63.5h12L20 73Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='76.5' r='2.2' fill='url(%23b)'/%3E %3Cpath d='M20 79v5' stroke='url(%23b)' stroke-width='1.2'/%3E %3C/svg%3E");
+  --art-ram-fanous-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 86'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236e500f'/%3E%3Cstop offset='.5' stop-color='%23f3d27a'/%3E%3Cstop offset='1' stop-color='%236e500f'/%3E%3C/linearGradient%3E %3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23fffbe6'/%3E%3Cstop offset='.4' stop-color='%23ffd257'/%3E%3Cstop offset='1' stop-color='%23ff9800' stop-opacity='0'/%3E%3C/radialGradient%3E %3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232e9e5b'/%3E%3Cstop offset='1' stop-color='%230f4a28'/%3E%3C/linearGradient%3E %3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb300'/%3E%3Cstop offset='1' stop-color='%23b26a00'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='20' cy='4' r='3' fill='none' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M20 7v4' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M11 19Q20 5 29 19Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='11' r='1.4' fill='%23fff1c1'/%3E %3Crect x='8.5' y='19' width='23' height='3' rx='1' fill='url(%23b)'/%3E %3Cpath d='M10 22h20l3.5 8h-27Z' fill='url(%23b)'/%3E %3Cpath d='M6.5 30h27l-3.2 26H9.7Z' fill='url(%23g1)'/%3E %3Cpath d='M15.2 30h9.6l-.9 26h-7.8Z' fill='url(%23g2)'/%3E %3Cellipse cx='20' cy='43' rx='9' ry='13' fill='url(%23glow)'/%3E %3Cpath d='M6.5 30h27M7.6 38.5h24.8M8.6 47.5h22.8M9.7 56h20.6' stroke='url(%23b)' stroke-width='1.3'/%3E %3Cpath d='M15.2 30l1 26M24.8 30l-1 26' stroke='url(%23b)' stroke-width='1.1'/%3E %3Cg fill='none' stroke='%23ffe08a' stroke-width='.6' opacity='.7'%3E%3Cpath d='M10 34l2.5 2.5L10 39M30 34l-2.5 2.5L30 39M11 51l2-2 2 2M29 51l-2-2-2 2'/%3E%3C/g%3E %3Cpath d='M9.7 56h20.6l-4 7.5H13.7Z' fill='url(%23b)'/%3E %3Cpath d='M14 63.5h12L20 73Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='76.5' r='2.2' fill='url(%23b)'/%3E %3Cpath d='M20 79v5' stroke='url(%23b)' stroke-width='1.2'/%3E %3C/svg%3E");
+  --art-ram-fanous-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 86'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236e500f'/%3E%3Cstop offset='.5' stop-color='%23f3d27a'/%3E%3Cstop offset='1' stop-color='%236e500f'/%3E%3C/linearGradient%3E %3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23fffbe6'/%3E%3Cstop offset='.4' stop-color='%23ffd257'/%3E%3Cstop offset='1' stop-color='%23ff9800' stop-opacity='0'/%3E%3C/radialGradient%3E %3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e6fd6'/%3E%3Cstop offset='1' stop-color='%230b2f6b'/%3E%3C/linearGradient%3E %3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d62f2f'/%3E%3Cstop offset='1' stop-color='%237f0d0d'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='20' cy='4' r='3' fill='none' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M20 7v4' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M11 19Q20 5 29 19Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='11' r='1.4' fill='%23fff1c1'/%3E %3Crect x='8.5' y='19' width='23' height='3' rx='1' fill='url(%23b)'/%3E %3Cpath d='M10 22h20l3.5 8h-27Z' fill='url(%23b)'/%3E %3Cpath d='M6.5 30h27l-3.2 26H9.7Z' fill='url(%23g1)'/%3E %3Cpath d='M15.2 30h9.6l-.9 26h-7.8Z' fill='url(%23g2)'/%3E %3Cellipse cx='20' cy='43' rx='9' ry='13' fill='url(%23glow)'/%3E %3Cpath d='M6.5 30h27M7.6 38.5h24.8M8.6 47.5h22.8M9.7 56h20.6' stroke='url(%23b)' stroke-width='1.3'/%3E %3Cpath d='M15.2 30l1 26M24.8 30l-1 26' stroke='url(%23b)' stroke-width='1.1'/%3E %3Cg fill='none' stroke='%23ffe08a' stroke-width='.6' opacity='.7'%3E%3Cpath d='M10 34l2.5 2.5L10 39M30 34l-2.5 2.5L30 39M11 51l2-2 2 2M29 51l-2-2-2 2'/%3E%3C/g%3E %3Cpath d='M9.7 56h20.6l-4 7.5H13.7Z' fill='url(%23b)'/%3E %3Cpath d='M14 63.5h12L20 73Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='76.5' r='2.2' fill='url(%23b)'/%3E %3Cpath d='M20 79v5' stroke='url(%23b)' stroke-width='1.2'/%3E %3C/svg%3E");
+  --art-ram-zina: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 34'%3E %3Cpath d='M0 2Q48 11 96 2' stroke='%23c9a227' stroke-width='1.3' fill='none'/%3E %3Cpath d='M3 3.3L23 6.2 13 30Z' fill='%23c62828'/%3E%3Cpath d='M8 9l5 7 5-7' stroke='%23f4d27a' stroke-width='1.1' fill='none'/%3E%3Ccircle cx='13' cy='21' r='1.4' fill='%23f4d27a'/%3E %3Cpath d='M27 6.8L47 7.6 37 33Z' fill='%231565c0'/%3E%3Cpath d='M37 11l3 3-3 3-3-3Z' fill='%23f4d27a'/%3E%3Cpath d='M33 22h8' stroke='%23f4d27a' stroke-width='1'/%3E %3Cpath d='M51 7.6L71 6.8 61 33Z' fill='%23f9a825'/%3E%3Cpath d='M56 11l5 7 5-7' stroke='%238e1b1b' stroke-width='1.1' fill='none'/%3E%3Ccircle cx='61' cy='24' r='1.4' fill='%238e1b1b'/%3E %3Cpath d='M75 6.2L95 3.3 85 30Z' fill='%232e7d32'/%3E%3Cpath d='M85 10l3 3-3 3-3-3Z' fill='%23f4d27a'/%3E%3Cpath d='M81 21h8' stroke='%23f4d27a' stroke-width='1'/%3E %3C/svg%3E");
+  --art-ram-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 8'%3E %3Crect width='32' height='8' fill='%23123b2c'/%3E %3Cpath d='M0 4l4-4 4 4-4 4Z' fill='%23c62828'/%3E%3Cpath d='M8 4l4-4 4 4-4 4Z' fill='%23f4d27a'/%3E%3Cpath d='M16 4l4-4 4 4-4 4Z' fill='%231565c0'/%3E%3Cpath d='M24 4l4-4 4 4-4 4Z' fill='%23f4d27a'/%3E %3Cpath d='M0 .5h32M0 7.5h32' stroke='%23c9a227' stroke-width='1'/%3E %3C/svg%3E");
+  --art-ram-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E %3Cdefs%3E %3CradialGradient id='m' cx='.35' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='%23fffbe8'/%3E%3Cstop offset='.6' stop-color='%23f6dc8e'/%3E%3Cstop offset='1' stop-color='%23d2a93e'/%3E%3C/radialGradient%3E %3C/defs%3E %3Cpath d='M88 16a56 56 0 1 0 0 108a60 60 0 0 1 0-108Z' fill='url(%23m)'/%3E %3Cg fill='%23e3c46b' opacity='.35'%3E%3Ccircle cx='40' cy='78' r='5'/%3E%3Ccircle cx='52' cy='100' r='3'/%3E%3Ccircle cx='36' cy='56' r='2.5'/%3E%3C/g%3E %3Cpath d='m106 46 3.4 7.6 8.3.9-6.2 5.6 1.7 8.2-7.2-4.2-7.2 4.2 1.7-8.2-6.2-5.6 8.3-.9Z' fill='%23fff3c4'/%3E %3C/svg%3E");
+  --art-ram-crescent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E %3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1c1'/%3E%3Cstop offset='1' stop-color='%23d2a93e'/%3E%3C/linearGradient%3E%3C/defs%3E %3Cpath d='M25 5a15.5 15.5 0 1 0 0 30 12.5 12.5 0 1 1 0-30Z' fill='url(%23g)'/%3E %3Cpath d='m31 13 1.5 3.3 3.6.4-2.7 2.4.8 3.6-3.2-1.8-3.2 1.8.8-3.6-2.7-2.4 3.6-.4Z' fill='%23fff1c1'/%3E %3C/svg%3E");
+  --art-ram-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E %3Cg fill='none' stroke='%23e3c46b' stroke-width='.9' opacity='.55'%3E %3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4Z'/%3E %3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E %3Ccircle cx='28' cy='28' r='5'/%3E %3Cpath d='M0 0l6 6M56 0l-6 6M0 56l6-6M56 56l-6-6'/%3E %3C/g%3E %3C/svg%3E");
+  --art-ram-lantern-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 86'%3E %3Cdefs%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236e500f'/%3E%3Cstop offset='.5' stop-color='%23f3d27a'/%3E%3Cstop offset='1' stop-color='%236e500f'/%3E%3C/linearGradient%3E %3CradialGradient id='glow' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23fffbe6'/%3E%3Cstop offset='.4' stop-color='%23ffd257'/%3E%3Cstop offset='1' stop-color='%23ff9800' stop-opacity='0'/%3E%3C/radialGradient%3E %3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d62f2f'/%3E%3Cstop offset='1' stop-color='%237f0d0d'/%3E%3C/linearGradient%3E %3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e88e5'/%3E%3Cstop offset='1' stop-color='%230b3d7a'/%3E%3C/linearGradient%3E %3C/defs%3E %3Ccircle cx='20' cy='4' r='3' fill='none' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M20 7v4' stroke='url(%23b)' stroke-width='1.6'/%3E %3Cpath d='M11 19Q20 5 29 19Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='11' r='1.4' fill='%23fff1c1'/%3E %3Crect x='8.5' y='19' width='23' height='3' rx='1' fill='url(%23b)'/%3E %3Cpath d='M10 22h20l3.5 8h-27Z' fill='url(%23b)'/%3E %3Cpath d='M6.5 30h27l-3.2 26H9.7Z' fill='url(%23g1)'/%3E %3Cpath d='M15.2 30h9.6l-.9 26h-7.8Z' fill='url(%23g2)'/%3E %3Cellipse cx='20' cy='43' rx='9' ry='13' fill='url(%23glow)'/%3E %3Cpath d='M6.5 30h27M7.6 38.5h24.8M8.6 47.5h22.8M9.7 56h20.6' stroke='url(%23b)' stroke-width='1.3'/%3E %3Cpath d='M15.2 30l1 26M24.8 30l-1 26' stroke='url(%23b)' stroke-width='1.1'/%3E %3Cg fill='none' stroke='%23ffe08a' stroke-width='.6' opacity='.7'%3E%3Cpath d='M10 34l2.5 2.5L10 39M30 34l-2.5 2.5L30 39M11 51l2-2 2 2M29 51l-2-2-2 2'/%3E%3C/g%3E %3Cpath d='M9.7 56h20.6l-4 7.5H13.7Z' fill='url(%23b)'/%3E %3Cpath d='M14 63.5h12L20 73Z' fill='url(%23b)'/%3E %3Ccircle cx='20' cy='76.5' r='2.2' fill='url(%23b)'/%3E %3Cpath d='M20 79v5' stroke='url(%23b)' stroke-width='1.2'/%3E %3C/svg%3E");
+}
+
+/*
+ * Seasonal moods (shared, identical file in both websites).
+ *
+ * <html data-season="christmas | coptic-christmas | ramadan | easter | sun-festival">
+ * is set by SeasonalLayer. Elements opt in with data-season-accent:
+ *   "button"  → a small hat / star / crescent / flower / sun sits on its corner
+ *   "card"    → a stocking / candle / lantern / eggs / sun rays on the card
+ *   "heading" → a small motif after the heading text
+ *   "nav"     → a thin seasonal line under the header
+ * Without data-season nothing here applies.
+ */
+
+/* ── Motifs (inline SVG) ─────────────────────────────────────────────────── */
+:root {
+  --season-santa-hat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M8 30C10 14 22 4 34 6c6 1 10 6 11 14-3-4-7-5-10-3-2 5-5 10-9 13Z' fill='%23c62828'/%3E%3Cpath d='M14 12c6-5 13-6 19-4' stroke='%23ef5350' stroke-width='3' fill='none' opacity='.55'/%3E%3Crect x='4' y='28' width='30' height='9' rx='4.5' fill='%23f7f4ee'/%3E%3Ccircle cx='44' cy='21' r='4.5' fill='%23f7f4ee'/%3E%3C/svg%3E");
+  --season-stocking: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Cpath d='M18 0v3' stroke='%23c9a227' stroke-width='1.5'/%3E%3Crect x='8' y='3' width='20' height='8' rx='2' fill='%23f7f4ee'/%3E%3Cpath d='M10 11h16v19c0 8-6 14-14 14H8c-5 0-8-4-6-8 2-4 8-5 8-5Z' fill='%23c62828'/%3E%3Cpath d='M9 37c3-1 6 0 8 2' stroke='%23f7f4ee' stroke-width='2' fill='none'/%3E%3Cpath d='m19 18 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z' fill='%23f2c14e'/%3E%3C/svg%3E");
+  --season-holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M20 16C14 6 4 6 2 12c4 0 4 4 8 3 0 4 4 5 10 1Z' fill='%232e7d32'/%3E%3Cpath d='M20 16c6-10 16-10 18-4-4 0-4 4-8 3 0 4-4 5-10 1Z' fill='%23388e3c'/%3E%3Ccircle cx='17' cy='18' r='3.2' fill='%23c62828'/%3E%3Ccircle cx='23' cy='18' r='3.2' fill='%23d32f2f'/%3E%3Ccircle cx='20' cy='22.5' r='3.2' fill='%23b71c1c'/%3E%3C/svg%3E");
+  --season-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='m20 2 3 13 13-3-11 8 11 8-13-3-3 13-3-13-13 3 11-8-11-8 13 3Z' fill='%23f2c14e'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23fff8e1'/%3E%3C/svg%3E");
+  --season-candle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 48'%3E%3Cpath d='M12 4c3 5 3 9 0 11-3-2-3-6 0-11Z' fill='%23ffb300'/%3E%3Cpath d='M12 8c1.5 3 1.5 5 0 6-1.5-1-1.5-3 0-6Z' fill='%23fff3c4'/%3E%3Crect x='7' y='17' width='10' height='27' rx='2' fill='%23f7f4ee'/%3E%3Crect x='7' y='17' width='10' height='4' fill='%23e0d6c2'/%3E%3Crect x='4' y='43' width='16' height='4' rx='2' fill='%23c9a227'/%3E%3C/svg%3E");
+  --season-crescent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M26 6a15 15 0 1 0 0 28A12 12 0 1 1 26 6Z' fill='%23f2c14e'/%3E%3Cpath d='m31 14 1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.2 3.2-.4Z' fill='%23f2c14e'/%3E%3C/svg%3E");
+  --season-fanous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 56'%3E%3Ccircle cx='16' cy='4' r='2.5' fill='none' stroke='%23c9a227' stroke-width='1.5'/%3E%3Cpath d='M10 7h12l3 6H7Z' fill='%23c9a227'/%3E%3Cpath d='M7 13h18l-2 22H9Z' fill='%23a31f1f'/%3E%3Cellipse cx='16' cy='24' rx='4.5' ry='7' fill='%23ffd54f' opacity='.85'/%3E%3Cpath d='M11 13v22M16 13v22M21 13v22M8.5 20h15M8.8 28h14.4' stroke='%23e8c766' stroke-width='1.1'/%3E%3Cpath d='M8 35h16l-3 6H11Z' fill='%23c9a227'/%3E%3Cpath d='M13 41h6l-3 6Z' fill='%23c9a227'/%3E%3C/svg%3E");
+  --season-egg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M16 2c9 0 14 14 14 23s-6 13-14 13S2 34 2 25 7 2 16 2Z' fill='%23f8bbd0'/%3E%3Cpath d='M3 20q6-4 13 0t13 0' stroke='%237e57c2' stroke-width='2.4' fill='none'/%3E%3Cpath d='M2.5 27q6.5 4 13.5 0t13.5 0' stroke='%2326a69a' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='10' cy='12' r='1.6' fill='%23ffca28'/%3E%3Ccircle cx='20' cy='10' r='1.6' fill='%23ffca28'/%3E%3Ccircle cx='16' cy='33' r='1.6' fill='%23ffca28'/%3E%3C/svg%3E");
+  --season-eggs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M18 6c8 0 13 12 13 20s-6 12-13 12S5 34 5 26 10 6 18 6Z' fill='%23b3e5fc'/%3E%3Cpath d='M6 22q6-3 12 0t12 0' stroke='%23ffb74d' stroke-width='2.2' fill='none'/%3E%3Cpath d='M44 2c9 0 14 14 14 23s-6 13-14 13-14-4-14-13S35 2 44 2Z' fill='%23f8bbd0'/%3E%3Cpath d='M31 20q6-4 13 0t13 0' stroke='%237e57c2' stroke-width='2.4' fill='none'/%3E%3Cpath d='M30.5 27q6.5 4 13.5 0t13.5 0' stroke='%2326a69a' stroke-width='2.4' fill='none'/%3E%3C/svg%3E");
+  --season-lotus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath d='M22 28c-6-6-6-18 0-26 6 8 6 20 0 26Z' fill='%23f48fb1'/%3E%3Cpath d='M22 28c-8-2-14-10-16-18 8 2 14 8 16 18Z' fill='%23f8bbd0'/%3E%3Cpath d='M22 28c8-2 14-10 16-18-8 2-14 8-16 18Z' fill='%23f8bbd0'/%3E%3Cpath d='M22 28c-8 2-16 0-20-4 8-3 16-1 20 4Z' fill='%23fce4ec'/%3E%3Cpath d='M22 28c8 2 16 0 20-4-8-3-16-1-20 4Z' fill='%23fce4ec'/%3E%3C/svg%3E");
+  --season-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='8' fill='%23f2a900'/%3E%3Cg stroke='%23f2c14e' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── Accent hooks ────────────────────────────────────────────────────────── */
+html[data-season] [data-season-accent="button"] {
+  position: relative;
+  overflow: visible;
+}
+html[data-season] [data-season-accent="button"]::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: no-repeat center / contain;
+  width: 30px;
+  height: 26px;
+  left: -10px;
+  top: -15px;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+html[data-season="christmas"] [data-season-accent="button"]::before { background-image: var(--season-santa-hat); }
+html[data-season="coptic-christmas"] [data-season-accent="button"]::before { background-image: var(--season-star); width: 24px; height: 24px; top: -12px; left: -8px; }
+html[data-season="ramadan"] [data-season-accent="button"]::before { background-image: var(--season-crescent); width: 24px; height: 24px; top: -12px; left: -8px; }
+html[data-season="easter"] [data-season-accent="button"]::before { background-image: var(--season-lotus); width: 30px; height: 22px; top: -13px; left: -10px; transform: rotate(-8deg); }
+html[data-season="sun-festival"] [data-season-accent="button"]::before { background-image: var(--season-sun); width: 26px; height: 26px; top: -13px; left: -9px; animation: season-spin 18s linear infinite; }
+
+html[data-season] [data-season-accent="card"] { position: relative; }
+html[data-season] [data-season-accent="card"]::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: no-repeat center / contain;
+  /* hangs from the top centre of the card: corners hold badges/prices */
+  top: 0;
+  left: 50%;
+  margin-left: -13px;
+  width: 26px;
+  height: 36px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  transform-origin: top center;
+}
+html[data-season="christmas"] [data-season-accent="card"]::after { background-image: var(--season-stocking); animation: season-sway 4.5s ease-in-out infinite; }
+html[data-season="coptic-christmas"] [data-season-accent="card"]::after { background-image: var(--season-candle); width: 16px; height: 34px; margin-left: -8px; top: 8px; }
+html[data-season="ramadan"] [data-season-accent="card"]::after { background-image: var(--season-fanous); width: 22px; height: 40px; margin-left: -11px; animation: season-sway 5s ease-in-out infinite; }
+html[data-season="easter"] [data-season-accent="card"]::after { background-image: var(--season-eggs); width: 44px; height: 28px; margin-left: -22px; top: 8px; }
+html[data-season="sun-festival"] [data-season-accent="card"]::after {
+  inset: 0;
+  margin-left: 0;
+  width: auto;
+  height: auto;
+  filter: none;
+  background: linear-gradient(135deg, rgba(242, 193, 78, 0.28), transparent 38%);
+  mix-blend-mode: screen;
+}
+
+html[data-season] [data-season-accent="heading"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.95em;
+  height: 0.8em;
+  margin-inline-start: 0.3em;
+  vertical-align: 0.05em;
+  background: no-repeat center / contain;
+  pointer-events: none;
+}
+html[data-season="christmas"] [data-season-accent="heading"]::after { background-image: var(--season-holly); width: 1.2em; }
+html[data-season="coptic-christmas"] [data-season-accent="heading"]::after { background-image: var(--season-star); }
+html[data-season="ramadan"] [data-season-accent="heading"]::after { background-image: var(--season-crescent); }
+html[data-season="easter"] [data-season-accent="heading"]::after { background-image: var(--season-egg); width: 0.7em; }
+html[data-season="sun-festival"] [data-season-accent="heading"]::after { background-image: var(--season-sun); }
+
+html[data-season] [data-season-accent="nav"] { box-shadow: inset 0 -2px 0 0 var(--season-line, transparent); }
+html[data-season="christmas"] { --season-line: #c62828; --season-chip: #c62828; }
+html[data-season="coptic-christmas"] { --season-line: #c9a227; --season-chip: #8d6e1f; }
+html[data-season="ramadan"] { --season-line: #c9a227; --season-chip: #1f5f4a; }
+html[data-season="easter"] { --season-line: #f48fb1; --season-chip: #7e57c2; }
+html[data-season="sun-festival"] { --season-line: #f2a900; --season-chip: #b26a00; }
+html[data-season="christmas"] [data-season-accent="nav"] {
+  box-shadow: none;
+  background-image: repeating-linear-gradient(90deg, #c62828 0 18px, #f7f4ee 18px 36px, #2e7d32 36px 54px, #f7f4ee 54px 72px);
+  background-size: 100% 3px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+/* ── Ambient layers ──────────────────────────────────────────────────────── */
+.season-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+html[data-season="christmas"] .season-canvas { mix-blend-mode: normal; }
+html.light[data-season="christmas"] .season-canvas,
+html:not(.dark)[data-season="christmas"] .season-canvas { filter: drop-shadow(0 0 1px rgba(80, 90, 110, 0.45)); }
+
+.season-lanterns {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.season-lantern {
+  position: absolute;
+  top: 0;
+  width: 30px;
+  height: calc(var(--string) + 52px);
+  transform-origin: top center;
+  transform: scale(var(--scale));
+  animation: season-sway 5.5s ease-in-out infinite;
+  background:
+    linear-gradient(#c9a227, #c9a227) center top / 1.5px var(--string) no-repeat,
+    var(--season-fanous) center bottom / 30px 52px no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 196, 70, 0.55));
+}
+@media (max-width: 1023px) {
+  .season-wide-only { display: none; }
+  .season-lantern { width: 22px; height: calc(var(--string) * 0.6 + 38px); background-size: 1.5px calc(var(--string) * 0.6), 22px 38px; }
+}
+
+.season-sunrays {
+  position: fixed;
+  inset: -20vh -10vw auto -10vw;
+  height: 85vh;
+  z-index: 40;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 0%, rgba(255, 196, 70, 0.16) 0deg 4deg, transparent 4deg 12deg);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 0%, transparent 70%);
+  mix-blend-mode: screen;
+  animation: season-rays 24s ease-in-out infinite alternate;
+}
+
+/* ── Greeting + pause button ─────────────────────────────────────────────── */
+.season-ui {
+  position: fixed;
+  right: 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+.season-ui > * { pointer-events: auto; }
+.season-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 8px 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #fff;
+  background: color-mix(in srgb, var(--season-chip, #333) 88%, #000);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  animation: season-in 0.5s ease-out both;
+}
+.season-greeting-icon { font-size: 16px; }
+.season-greeting-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.season-greeting-link {
+  flex: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #fff;
+}
+.season-icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+.season-icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.season-icon-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.season-pause {
+  width: 34px;
+  height: 34px;
+  background: color-mix(in srgb, var(--season-chip, #333) 88%, #000);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+  letter-spacing: -1px;
+}
+@media (max-width: 767px) {
+  .season-ui { left: 12px; justify-content: flex-end; }
+  .season-greeting { font-size: 13px; }
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+@keyframes season-sway { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@keyframes season-spin { to { transform: rotate(344deg); } }
+@keyframes season-rays { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes season-in { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season] [data-season-accent]::before,
+  html[data-season] [data-season-accent]::after,
+  .season-lantern,
+  .season-sunrays,
+  .season-greeting { animation: none !important; }
+}
+
+@media print {
+  .season-canvas, .season-lanterns, .season-sunrays, .season-ui { display: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Premium Christmas + Ramadan (zoeholidays.com).
+   Overrides the base rules above for these two themes; the other themes keep
+   the base look. Artwork variables (--art-*) are defined at the top.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Christmas ─────────────────────────────────────────────────────────── */
+
+/* Buttons: a shaded Santa hat on the corner + fresh snow resting on top */
+html[data-season="christmas"] [data-season-accent="button"]::before {
+  background-image: var(--art-xmas-hat);
+  width: 32px;
+  height: 27px;
+  left: -12px;
+  top: -17px;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  z-index: 3;
+}
+html[data-season="christmas"] [data-season-accent="button"]::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: -5px;
+  height: 11px;
+  pointer-events: none;
+  background: var(--art-xmas-snowcap) no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1px 1px rgba(20, 40, 70, 0.28));
+  z-index: 2;
+}
+
+/* Cards: snow along the top edge + a glossy bauble on a gold thread */
+html[data-season="christmas"] [data-season-accent="card"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 15px;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--art-xmas-snowcap) no-repeat center / 100% 100%;
+  filter: drop-shadow(0 2px 2px rgba(20, 40, 70, 0.25));
+}
+html[data-season="christmas"] [data-season-accent="card"]::after {
+  background-image: var(--art-xmas-bauble);
+  width: 26px;
+  height: 41px;
+  margin-left: -13px;
+  top: 4px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: season-sway 4.8s ease-in-out infinite;
+}
+
+html[data-season="christmas"] [data-season-accent="heading"]::after {
+  background-image: var(--art-xmas-holly);
+  width: 1.35em;
+  height: 0.9em;
+  vertical-align: 0;
+}
+
+/* The string lights replace the striped line under the header */
+html[data-season="christmas"] [data-season-accent="nav"] {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Hero: a soft snow bank along the bottom */
+html[data-season] [data-season-accent="hero"] { position: relative; }
+html[data-season="christmas"] [data-season-accent="hero"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: clamp(46px, 7vw, 92px);
+  /* above the hero content layer (z-10) so the scrim doesn't grey it */
+  z-index: 20;
+  pointer-events: none;
+  background: var(--art-xmas-drift) no-repeat center bottom / 100% 100%;
+  filter: drop-shadow(0 -4px 10px rgba(255, 255, 255, 0.18));
+}
+
+/* String lights under the header */
+.xmas-lights {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 40px;
+  z-index: 41;
+  pointer-events: none;
+}
+.xmas-lights svg { position: absolute; inset: 0 auto auto 0; overflow: visible; }
+.xmas-bulb {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 12%, var(--c) 48%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 70%, transparent), 0 0 18px 4px color-mix(in srgb, var(--c) 30%, transparent);
+  transform-origin: top center;
+}
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: -3px;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #6e500f, #f3d27a, #6e500f);
+}
+.xmas-lights.is-animated .xmas-bulb { animation: xmas-twinkle 2.6s ease-in-out infinite; }
+
+/* Santa's sleigh crossing the sky now and then */
+.xmas-sleigh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 68px;
+  z-index: 41;
+  pointer-events: none;
+  background: var(--art-xmas-sleigh) no-repeat center / contain;
+  filter: drop-shadow(0 0 6px rgba(255, 230, 160, 0.55));
+  opacity: 0;
+  animation: xmas-sleigh 46s linear 4s infinite;
+}
+@media (max-width: 767px) { .xmas-sleigh { width: 160px; height: 44px; } }
+
+/* Greeting + pause in Christmas colours */
+html[data-season="christmas"] .season-greeting,
+html[data-season="christmas"] .season-pause {
+  background: linear-gradient(135deg, #7d0f12, #c41e1e);
+  border: 1px solid rgba(244, 210, 122, 0.55);
+}
+html[data-season="christmas"] .season-greeting-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 0;
+  background: var(--art-xmas-gift) no-repeat center / contain;
+}
+
+/* ── Ramadan ───────────────────────────────────────────────────────────── */
+
+html[data-season="ramadan"] [data-season-accent="button"]::before {
+  background-image: var(--art-ram-crescent);
+  width: 26px;
+  height: 26px;
+  left: -10px;
+  top: -14px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.75));
+}
+html[data-season="ramadan"] [data-season-accent="button"] {
+  box-shadow: 0 0 0 1px rgba(227, 196, 107, 0.45), 0 6px 22px rgba(227, 196, 107, 0.18);
+}
+
+/* Cards: a khayamiya band on top + a small lit fanous */
+html[data-season="ramadan"] [data-season-accent="card"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--art-ram-strip) repeat-x left center / 32px 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+html[data-season="ramadan"] [data-season-accent="card"]::after {
+  background-image: var(--art-ram-fanous-red);
+  width: 20px;
+  height: 43px;
+  margin-left: -10px;
+  top: 8px;
+  filter: drop-shadow(0 0 8px rgba(255, 196, 70, 0.75));
+  animation: season-sway 5.2s ease-in-out infinite, ram-flicker 3.4s ease-in-out infinite;
+}
+
+html[data-season="ramadan"] [data-season-accent="heading"]::after {
+  background-image: var(--art-ram-crescent);
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.05em;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.6));
+}
+
+html[data-season="ramadan"] [data-season-accent="nav"] { box-shadow: none; }
+
+/* Hero: a glowing crescent moon + a faint geometric pattern */
+html[data-season="ramadan"] [data-season-accent="hero"]::before {
+  content: "";
+  position: absolute;
+  top: clamp(84px, 13vh, 130px);
+  right: 6%;
+  width: clamp(64px, 9vw, 132px);
+  aspect-ratio: 1;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--art-ram-moon) no-repeat center / contain;
+  filter: drop-shadow(0 0 22px rgba(255, 214, 120, 0.55)) drop-shadow(0 0 60px rgba(255, 196, 70, 0.25));
+  animation: ram-float 9s ease-in-out infinite;
+}
+html[data-season="ramadan"] [data-season-accent="hero"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--art-ram-pattern) repeat center / 56px 56px;
+  opacity: 0.4;
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 0%, transparent 75%);
+}
+
+/* Zina (khayamiya bunting) under the header */
+.ram-zina {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 41;
+  pointer-events: none;
+  background: var(--art-ram-zina) repeat-x left top / 96px 34px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+@media (max-width: 767px) { .ram-zina { height: 26px; background-size: 74px 26px; } }
+
+/* Lit lanterns hanging from the zina */
+.ram-lanterns { position: fixed; left: 0; right: 0; height: 0; z-index: 41; pointer-events: none; }
+.ram-lantern {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: calc(var(--string) + 74px);
+  transform-origin: top center;
+  background:
+    linear-gradient(#c9a227, #c9a227) center top / 1.4px var(--string) no-repeat,
+    var(--art) center bottom / 34px 74px no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 196, 70, 0.6)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+.ram-lanterns.is-animated .ram-lantern { animation: season-sway 6s ease-in-out infinite, ram-flicker 3.8s ease-in-out infinite; }
+@media (max-width: 1023px) {
+  .ram-lantern.is-wide { display: none; }
+  .ram-lantern { width: 26px; height: calc(var(--string) * 0.55 + 56px); background-size: 1.4px calc(var(--string) * 0.55), 26px 56px; }
+}
+
+html[data-season="ramadan"] .season-greeting,
+html[data-season="ramadan"] .season-pause {
+  background: linear-gradient(135deg, #0b2f24, #145c45);
+  border: 1px solid rgba(227, 196, 107, 0.6);
+}
+html[data-season="ramadan"] .season-greeting-icon {
+  width: 14px;
+  height: 30px;
+  font-size: 0;
+  background: var(--art-ram-lantern-icon) no-repeat center / contain;
+  filter: drop-shadow(0 0 5px rgba(255, 196, 70, 0.8));
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────── */
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.05); }
+  50% { opacity: 0.55; filter: brightness(0.75); }
+}
+@keyframes xmas-sleigh {
+  0% { opacity: 0; transform: translate(105vw, 150px) rotate(-3deg); }
+  2% { opacity: 1; }
+  28% { opacity: 1; transform: translate(-300px, 95px) rotate(-6deg); }
+  29%, 100% { opacity: 0; transform: translate(-300px, 95px); }
+}
+@keyframes ram-flicker {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 196, 70, 0.6)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+  45% { filter: drop-shadow(0 0 16px rgba(255, 210, 90, 0.85)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+  60% { filter: drop-shadow(0 0 7px rgba(255, 180, 60, 0.5)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+}
+@keyframes ram-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sleigh { display: none; }
+  .xmas-bulb, .ram-lantern,
+  html[data-season] [data-season-accent="hero"]::before { animation: none !important; }
+}
+@media print {
+  .xmas-lights, .xmas-sleigh, .ram-zina, .ram-lanterns { display: none !important; }
+}
+
+/* Phones: greeting + pause sit near the bottom (above the trip booking bar),
+   leaving the top free for the lights / zina / lanterns. */
+@media (max-width: 767px) {
+  .season-ui {
+    top: auto !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  }
+}

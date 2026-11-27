@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 interface BackgroundVideoProps {
   videos: string[];
@@ -9,6 +10,8 @@ interface BackgroundVideoProps {
   autoRotate?: boolean;
   rotationInterval?: number;
   priority?: boolean;
+  /** Still image shown first (and instead of the video on mobile / Save-Data); it is the LCP element. */
+  poster?: string;
   children?: React.ReactNode;
 }
 
@@ -19,14 +22,33 @@ export function BackgroundVideo({
   autoRotate = true,
   rotationInterval = 30000,
   priority = false,
+  poster,
   children,
 }: BackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  // With a poster, the (large) video only starts downloading after the page
+  // has loaded, and never on small screens or when the user asked to save data.
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(!poster);
+
+  useEffect(() => {
+    if (!poster) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (window.matchMedia("(max-width: 767px)").matches || connection?.saveData) return;
+
+    const start = () => setShouldLoadVideo(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [poster]);
 
   // Handle video loading and autoplay
   useEffect(() => {
+    if (!shouldLoadVideo) return;
     const video = videoRef.current;
     if (!video) {
       console.warn("[BackgroundVideo] No video element found");
@@ -112,10 +134,23 @@ export function BackgroundVideo({
       video.removeEventListener('loadstart', handleLoadStart);
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
     };
-  }, [currentVideoIndex, autoRotate, videos]);
+  }, [currentVideoIndex, autoRotate, videos, shouldLoadVideo]);
 
   return (
     <div className={`relative w-full h-full overflow-hidden bg-black ${className}`}>
+      {/* Poster: server-rendered, preloaded image that paints immediately */}
+      {poster && (
+        <Image
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority={priority}
+          sizes="100vw"
+          className="object-cover"
+        />
+      )}
+
       {/* Video Element */}
       <video
         ref={videoRef}
@@ -124,12 +159,12 @@ export function BackgroundVideo({
         autoPlay
         muted
         playsInline
-        preload={priority ? "auto" : "metadata"}
+        preload={poster ? "none" : priority ? "auto" : "metadata"}
         aria-hidden="true"
       />
 
       {/* Loading placeholder */}
-      {!isLoaded && (
+      {!isLoaded && !poster && (
         <div className="absolute inset-0 bg-gradient-to-br from-amber-900/20 to-amber-600/20 animate-pulse" />
       )}
 

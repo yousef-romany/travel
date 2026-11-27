@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Skeleton } from "../ui/skeleton";
 import ProgressiveImage from "../ProgressiveImage";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 
 interface props {
   categoryName: string;

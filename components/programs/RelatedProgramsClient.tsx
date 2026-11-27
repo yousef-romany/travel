@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { searchPrograms, ProgramType } from "@/fetch/programs";
 import OptimizedImage from "@/components/OptimizedImage";
 import { getImageUrl } from "@/lib/utils";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { MdArrowOutward } from "react-icons/md";
@@ -17,7 +17,7 @@ import {
     CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
-import CardTravels from "@/app/(app)/programs/components/CardTravels";
+import CardTravels from "@/app/(app)/[cluster]/programs/components/CardTravels";
 
 interface RelatedProgramsProps {
     placeTitle: string;
@@ -50,7 +50,7 @@ const RelatedProgramsClient = ({ placeTitle, location, query }: RelatedProgramsP
     return (
         <section className="mb-12">
             <div className="flex items-center gap-3 mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent">
+                <h2 className="text-3xl md:text-4xl font-bold text-brand-gradient">
                     Related Programs
                 </h2>
             </div>

@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgramType } from "@/fetch/programs";
 import { programPath } from "@/lib/links";
 import { getRecommendedPrograms } from "@/lib/recommendations";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import ProgressiveImage from "@/components/ProgressiveImage";
 import { Sparkles, MapPin, Star, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

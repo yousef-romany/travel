@@ -5,18 +5,15 @@ import { FaRegHeart } from "react-icons/fa6";
 import { GitCompare } from "lucide-react";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
-import ModeToggle from "./ModeToggle";
 import { NavigationMenuDemo } from "./NavigationMenuDemo";
 import Menu from "./Menu";
-import { UserMenu } from "./UserMenu";
 import { InspirationCategoryData } from "@/type/inspiration";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import logo from "@/public/logo.png";
-import logoLight from "@/public/logoLight.png";
-import { useTheme } from "next-themes";
-import { useAuth } from "@/context/AuthContext";
 import { trackButtonClick, trackNavigation } from "@/lib/analytics";
 import { getComparisonCount } from "@/lib/comparison";
+import { useT } from "@/components/ClusterProvider";
+import ClusterSwitcher from "@/components/ClusterSwitcher";
 
 // Page Scroll Progress Bar Component
 const PageScrollProgressBar = () => {
@@ -57,8 +54,7 @@ interface NavBarProps {
 }
 
 const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
-  const { theme } = useTheme();
-  const { user } = useAuth();
+  const t = useT();
   const [comparisonCount, setComparisonCount] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -91,18 +87,12 @@ const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
     };
   }, []);
 
-  const handleWishlistClick = () => {
-    trackButtonClick("Wishlist", "NavBar", user ? "/wishlist" : "/login");
-    if (!user) return (window.location.href = "/login");
-    window.location.href = "/wishlist";
-  };
-
   const handleLogoClick = () => {
     trackNavigation("Logo", "/");
   };
 
-  const handleLoginClick = () => {
-    trackButtonClick("Login", "NavBar", "/login");
+  const handleInquireClick = () => {
+    trackButtonClick("Inquire", "NavBar", "/contact");
   };
 
   const handleComparisonClick = () => {
@@ -111,6 +101,7 @@ const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
 
   return (
     <nav
+      data-season-accent="nav"
       className={`z-50 w-full fixed top-0 left-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${isScrolled
           ? "h-[60px] sm:h-[65px] bg-background/70 backdrop-blur-xl border-b border-border/40 shadow-sm supports-[backdrop-filter]:bg-background/60"
           : "h-[70px] sm:h-[80px] bg-transparent border-b border-transparent"
@@ -141,21 +132,12 @@ const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
           } lg:relative lg:left-auto lg:translate-x-0 lg:mx-0`}
           onClick={handleLogoClick}
         >
-          {theme === "light" ? (
-            <Image
-              src={logoLight}
-              alt="ZoeHoliday Logo"
-              className="w-[90px] sm:w-[120px] md:w-[140px] lg:w-[160px] h-auto object-contain"
-              priority
-            />
-          ) : (
-            <Image
-              src={logo}
-              alt="ZoeHoliday Logo"
-              className="w-[90px] sm:w-[120px] md:w-[140px] lg:w-[160px] h-auto object-contain"
-              priority
-            />
-          )}
+          <Image
+            src={logo}
+            alt="ZoeHoliday Logo"
+            className="w-[90px] sm:w-[120px] md:w-[140px] lg:w-[160px] h-auto object-contain"
+            priority
+          />
         </Link>
 
         {/* Center Section - Desktop Navigation (Desktop Only) */}
@@ -168,14 +150,15 @@ const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
 
         {/* Right Section - Actions */}
         <div className="flex items-center gap-1 sm:gap-2 md:gap-3 flex-shrink-0 z-10">
-          {/* Comparison Button */}
+          {/* Comparison: only shown once the visitor has added trips to compare */}
+          {comparisonCount > 0 && (
           <Link href="/compare" onClick={handleComparisonClick} className="lg:block md:block sm:hidden">
             <Button
               size="icon"
               variant="ghost"
               className="hover:bg-primary/10 hover:text-primary transition-all duration-300 h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 relative group rounded-full"
-              title="Compare Programs"
-              aria-label="Compare Programs"
+              title={t("nav.compare")}
+              aria-label={t("nav.compare")}
             >
               <GitCompare
                 className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-foreground/80 group-hover:text-primary transition-colors"
@@ -190,40 +173,17 @@ const NavBar = ({ inspirationCategories, placesCategories }: NavBarProps) => {
               )}
             </Button>
           </Link>
+          )}
 
-          {/* Wishlist Button - Only show when not logged in and on medium+ screens */}
-          {!user && (
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={handleWishlistClick}
-              className="hidden md:flex hover:bg-primary/10 hover:text-primary transition-all duration-300 h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 rounded-full group"
-              title="Wishlist"
-              aria-label="Wishlist"
-            >
-              <FaRegHeart
-                className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-foreground/80 group-hover:text-primary transition-colors"
-              />
+          {/* Country / language */}
+          <ClusterSwitcher className="hidden md:inline-flex" compact />
+
+          {/* Inquiry CTA (the site has no accounts) */}
+          <Link href="/contact" onClick={handleInquireClick} className="flex-shrink-0">
+            <Button data-season-accent="button" className="px-2.5 sm:px-4 md:px-6 rounded-full text-xs sm:text-sm md:text-base h-8 sm:h-9 md:h-10 font-medium shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 bg-gradient-to-r from-primary to-amber-600 hover:from-primary/90 hover:to-amber-600/90 text-white border-0 whitespace-nowrap">
+              {t("nav.inquire")}
             </Button>
-          )}
-
-          {/* Theme Toggle */}
-          <div className="flex-shrink-0">
-            <ModeToggle />
-          </div>
-
-          {/* Auth Section */}
-          {!user ? (
-            <Link href="/login" onClick={handleLoginClick} className="flex-shrink-0">
-              <Button className="px-2.5 sm:px-4 md:px-6 rounded-full text-xs sm:text-sm md:text-base h-8 sm:h-9 md:h-10 font-medium shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 bg-gradient-to-r from-primary to-amber-600 hover:from-primary/90 hover:to-amber-600/90 text-white border-0 whitespace-nowrap">
-                Login
-              </Button>
-            </Link>
-          ) : (
-            <div className="flex-shrink-0">
-              <UserMenu />
-            </div>
-          )}
+          </Link>
         </div>
       </div>
 

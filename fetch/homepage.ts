@@ -199,18 +199,18 @@ export const fetchInstagramPosts = async (limit = 6): Promise<{ data: InstagramP
 export const fetchHomePageData = async (): Promise<HomePageData> => {
   try {
     // Fetch all data in parallel with individual error handling
-    const [inspireRes, placesRes, programsRes, instaRes] = await Promise.allSettled([
+    // Instagram embeds are no longer on the homepage (heavy third-party script).
+    const [inspireRes, placesRes, programsRes] = await Promise.allSettled([
       fetchInspireBlogs(3),
       fetchPlaceCategories(100),
       fetchFeaturedPrograms(6),
-      fetchInstagramPosts(6),
     ]);
 
     // Extract data with fallbacks for failed requests
     const inspireBlogs = inspireRes.status === 'fulfilled' ? inspireRes.value.data : [];
     const placeCategories = placesRes.status === 'fulfilled' ? placesRes.value.data : [];
     const programs = programsRes.status === 'fulfilled' ? programsRes.value.data : [];
-    const instagramPosts = instaRes.status === 'fulfilled' ? instaRes.value.data : [];
+    const instagramPosts: InstagramPost[] = [];
 
     // Log any failures for debugging
     if (inspireRes.status === 'rejected') {
@@ -221,9 +221,6 @@ export const fetchHomePageData = async (): Promise<HomePageData> => {
     }
     if (programsRes.status === 'rejected') {
       console.warn("Failed to fetch programs:", programsRes.reason);
-    }
-    if (instaRes.status === 'rejected') {
-      console.warn("Failed to fetch Instagram posts:", instaRes.reason);
     }
 
     return {

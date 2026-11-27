@@ -11,9 +11,6 @@ export async function GET() {
   <sitemap>
     <loc>${SITE_URL}/image-sitemap.xml</loc>
   </sitemap>
-  <sitemap>
-    <loc>${SITE_URL}/video-sitemap.xml</loc>
-  </sitemap>
 </sitemapindex>`;
 
   return new NextResponse(sitemapIndex, {

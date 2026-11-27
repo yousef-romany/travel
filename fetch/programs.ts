@@ -123,7 +123,26 @@ export const safeDecode = (value: string): string => {
  */
 const LEGACY_PROGRAM_DETAIL_POPULATE =
   "populate[content_steps][populate][0]=image&populate[content_steps][populate][place_to_go_subcategories][populate]=*&populate[includes]=true&populate[images]=true&populate[excludes]=true&populate[services][populate]=image";
+const PACKAGE_PRICING_POPULATE =
+  "populate[package_rates]=true&populate[seasonal_prices][populate][0]=rates&populate[accommodations][populate][0]=image";
+/**
+ * Itinerary steps with each area's parent destination and its place articles
+ * *with their images*, so a stop without its own photo / text can show the
+ * matching article's (populate=* stops at one level and leaves them out).
+ */
+const RICH_STEPS_POPULATE =
+  "populate[content_steps][populate][image]=true" +
+  "&populate[content_steps][populate][place_to_go_subcategories][populate][image]=true" +
+  "&populate[content_steps][populate][place_to_go_subcategories][populate][place_to_go_categories]=true" +
+  "&populate[content_steps][populate][place_to_go_subcategories][populate][place_to_go_blogs][populate][image]=true" +
+  "&populate[includes]=true&populate[images]=true&populate[excludes]=true&populate[services][populate]=image";
 const PROGRAM_DETAIL_POPULATES = [
+  // Richest: stop articles with images + package / seasonal pricing.
+  `${RICH_STEPS_POPULATE}&populate[group_tiers]=*&${PACKAGE_PRICING_POPULATE}`,
+  // Same, for a backend without the package pricing fields yet.
+  `${RICH_STEPS_POPULATE}&populate[group_tiers]=*`,
+  // Newest backend: package / seasonal pricing + accommodation options.
+  `${LEGACY_PROGRAM_DETAIL_POPULATE}&populate[group_tiers]=*&${PACKAGE_PRICING_POPULATE}`,
   `${LEGACY_PROGRAM_DETAIL_POPULATE}&populate[group_tiers]=*`,
   LEGACY_PROGRAM_DETAIL_POPULATE,
 ] as const;
@@ -209,7 +228,7 @@ export const fetchProgramOne = async (identifier: string) => {
  */
 export const fetchProgramById = async (documentId: string): Promise<ProgramType> => {
   try {
-    const url = `${API_URL}/api/programs/${documentId}?populate[images]=*&populate[includes]=*&populate[excludes]=*&populate[services][populate]=image&populate[content_steps][populate][place_to_go_subcategories][populate]=*&populate[group_tiers]=*`;
+    const url = `${API_URL}/api/programs/${documentId}?populate[images]=*&populate[includes]=*&populate[excludes]=*&populate[services][populate]=image&populate[content_steps][populate][place_to_go_subcategories][populate]=*&populate[group_tiers]=*&${PACKAGE_PRICING_POPULATE}`;
 
     const response = await axios.get(url, {
       headers: {

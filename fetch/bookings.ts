@@ -324,6 +324,14 @@ export const verifyBookingPayment = async (
     discountAmount?: number;
     finalPrice?: number;
     selectedServices?: string[];
+    packageType?: string | null;
+    accommodationOption?: string | null;
+    pricingDate?: string | null;
+    pricingSeason?: string | null;
+    pricePerPerson?: number;
+    paymentMethod?: "full" | "partial";
+    paypalAmount?: number;
+    faceToFaceAmount?: number;
   }
 ): Promise<{ data: BookingType }> => {
   try {
@@ -341,9 +349,23 @@ export const verifyBookingPayment = async (
       ...(bookingData.discountAmount && { discountAmount: bookingData.discountAmount }),
       ...(bookingData.finalPrice && { finalPrice: bookingData.finalPrice }),
       ...(bookingData.selectedServices && { selectedServices: bookingData.selectedServices }),
+      ...(bookingData.packageType && { packageType: bookingData.packageType }),
+      ...(bookingData.accommodationOption && { accommodationOption: bookingData.accommodationOption }),
+      ...(bookingData.pricingDate && { pricingDate: bookingData.pricingDate }),
+      ...(bookingData.pricingSeason && { pricingSeason: bookingData.pricingSeason }),
+      ...(bookingData.pricePerPerson && { pricePerPerson: bookingData.pricePerPerson }),
     };
 
-    if (bookingData.programId) payload.program = bookingData.programId;
+    // The server re-prices the booking from these ids (programId / promoCodeId)
+    // and strips them before saving; `program` / `promoCode` are the relations.
+    if (bookingData.programId) {
+      payload.program = bookingData.programId;
+      payload.programId = bookingData.programId;
+    }
+    if (bookingData.promoCodeId) payload.promoCodeId = bookingData.promoCodeId;
+    if (bookingData.paymentMethod) payload.paymentMethod = bookingData.paymentMethod;
+    if (bookingData.paypalAmount) payload.paypalAmount = bookingData.paypalAmount;
+    if (bookingData.faceToFaceAmount) payload.faceToFaceAmount = bookingData.faceToFaceAmount;
     if (bookingData.planTripId) payload.plan_trip = bookingData.planTripId;
     if (bookingData.userId) payload.user = bookingData.userId;
     if (bookingData.customTripName) payload.customTripName = bookingData.customTripName;
@@ -367,12 +389,22 @@ export const validateBookingPrice = async (
   numberOfTravelers: number,
   programId?: string,
   eventId?: string,
-  planTripId?: string
+  planTripId?: string,
+  /** Program booking choices the server needs to quote the same total. */
+  details?: {
+    travelDate?: string;
+    pricingDate?: string | null;
+    packageType?: string | null;
+    accommodationOption?: string | null;
+    selectedServices?: string[];
+    promoCodeId?: string;
+    paymentMethod?: "full" | "partial";
+  }
 ): Promise<{ valid: boolean; currentPrice: number; expectedPrice: number; message?: string }> => {
   try {
     const response = await axios.post(
       `/api/payments/validate`,
-      { programId, eventId, planTripId, expectedPrice, numberOfTravelers },
+      { programId, eventId, planTripId, expectedPrice, numberOfTravelers, ...details },
       { headers: { "Content-Type": "application/json" } }
     );
 
@@ -383,7 +415,7 @@ export const validateBookingPrice = async (
         valid: false,
         currentPrice: error.response?.data?.currentPrice || 0,
         expectedPrice: error.response?.data?.expectedPrice || expectedPrice,
-        message: error.response?.data?.message || 'Price validation failed',
+        message: error.response?.data?.message || error.response?.data?.error?.message || 'Price validation failed',
       };
     }
     throw error;

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { programPath } from "@/lib/links";
 import { getRecentlyViewed, RecentlyViewedProgram } from "@/lib/recently-viewed";
-import Link from "next/link";
+import Link from "@/components/ClusterLink";
 import ProgressiveImage from "@/components/ProgressiveImage";
 import { Clock, MapPin, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

@@ -9,6 +9,7 @@ import Loading from "./Loading";
 import applyHieroglyphEffect from "@/utils/applyHieroglyphEffect";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { AlertCircle } from "lucide-react";
+import { cleanMdxSource, plainTextFromMdx, remarkStripMdxJs } from "@/lib/mdx-content";
 
 const MDXRenderer = ({ mdxString }: { mdxString: string }) => {
   const [mdxSource, setMdxSource] = useState<any>(null);
@@ -22,30 +23,11 @@ const MDXRenderer = ({ mdxString }: { mdxString: string }) => {
 
       try {
         // Clean up common MDX issues before parsing
-        let cleanedMdxString = mdxString;
-
-        // Remove HTML tags and convert to markdown if needed
-        // This helps prevent unclosed tag issues
-        cleanedMdxString = cleanedMdxString
-          // Remove unclosed structural tags at end of lines
-          .replace(/<(article|section|div|main|header|footer|aside|nav)\s*>\s*$/gm, '')
-          .replace(/<\/(article|section|div|main|header|footer|aside|nav)\s*>\s*$/gm, '')
-          // Remove all structural HTML tags entirely
-          .replace(/<\/?(?:article|section|div|main|header|footer|aside|nav)[^>]*>/g, '\n')
-          // Handle paragraph tags
-          .replace(/<p>\s*$/gm, '') // Remove unclosed <p> tags at end of lines
-          .replace(/<\/p>\s*$/gm, '') // Remove loose closing </p> tags
-          .replace(/<p>/g, '\n\n') // Convert <p> to markdown paragraph breaks
-          .replace(/<\/p>/g, '\n\n') // Convert </p> to markdown paragraph breaks
-          // Handle header tags
-          .replace(/<h([1-6])>/g, (match, level) => '\n' + '#'.repeat(parseInt(level)) + ' ') // Convert <h1-6> to markdown
-          .replace(/<\/h[1-6]>/g, '\n\n') // Close headers
-          // Normalize whitespace
-          .replace(/\n{3,}/g, '\n\n'); // Normalize multiple newlines
+        const cleanedMdxString = cleanMdxSource(mdxString);
 
         const serializedMDX = await serialize(cleanedMdxString, {
           mdxOptions: {
-            remarkPlugins: [remarkGfm, remarkToc],
+            remarkPlugins: [remarkStripMdxJs, remarkGfm, remarkToc],
             rehypePlugins: [rehypeHighlight],
           },
         });
@@ -57,13 +39,11 @@ const MDXRenderer = ({ mdxString }: { mdxString: string }) => {
 
         // Try to render as plain text as fallback
         try {
-          const plainText = mdxString
-            .replace(/<[^>]*>/g, '') // Strip all HTML tags
-            .replace(/\n{3,}/g, '\n\n'); // Normalize newlines
+          const plainText = plainTextFromMdx(mdxString);
 
           const fallbackMDX = await serialize(plainText, {
             mdxOptions: {
-              remarkPlugins: [remarkGfm],
+              remarkPlugins: [remarkStripMdxJs, remarkGfm],
             },
           });
           setMdxSource(fallbackMDX);

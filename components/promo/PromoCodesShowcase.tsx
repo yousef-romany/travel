@@ -153,7 +153,7 @@ export function PromoCodesShowcase({
             <Sparkles className="h-5 w-5 text-primary" />
             <span className="text-sm font-semibold text-primary">Special Offers</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent">
+          <h2 className="text-3xl md:text-4xl font-bold text-brand-gradient">
             Active Promo Codes
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">

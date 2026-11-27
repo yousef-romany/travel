@@ -7,9 +7,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Testimonial } from "@/fetch/testimonials";
 import { format } from "date-fns";
 import ShareTestimonial from "@/components/review/ShareTestimonial";
-import HelpfulVotes from "@/components/review/HelpfulVotes";
-import EditReviewDialog from "@/components/review/EditReviewDialog";
-import { useAuth } from "@/context/AuthContext";
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
@@ -53,7 +50,6 @@ interface TestimonialCardProps {
 }
 
 function TestimonialCard({ testimonial, showRelatedContent = true, onReviewUpdate }: TestimonialCardProps) {
-  const { user } = useAuth();
   const isExternalReview = testimonial.externalReviewUrl && testimonial.reviewSource !== "user";
 
   const getInitials = (firstName?: string, lastName?: string, username?: string) => {
@@ -235,15 +231,6 @@ function TestimonialCard({ testimonial, showRelatedContent = true, onReviewUpdat
               )}
             </div>
           </div>
-          {/* Edit button for own reviews (only for non-external reviews) */}
-          {!isExternalReview && user && testimonial.user && user.documentId === testimonial.user.documentId && (
-            <EditReviewDialog
-              testimonialId={testimonial.documentId}
-              currentRating={testimonial.rating}
-              currentComment={testimonial.comment}
-              onSuccess={onReviewUpdate}
-            />
-          )}
         </div>
 
         {/* Star Rating */}
@@ -282,15 +269,6 @@ function TestimonialCard({ testimonial, showRelatedContent = true, onReviewUpdat
             <p className="text-xs text-muted-foreground truncate">{relatedContent.name}</p>
           </div>
         )}
-
-        {/* Helpful Votes */}
-        <div className="pt-3 border-t border-border/50">
-          <HelpfulVotes
-            testimonialId={testimonial.documentId}
-            initialHelpful={testimonial.helpfulVotes || 0}
-            initialUnhelpful={testimonial.unhelpfulVotes || 0}
-          />
-        </div>
 
         {/* Footer: Date and Share */}
         <div className="flex items-center justify-between pt-3">

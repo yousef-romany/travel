@@ -1,21 +1,34 @@
 import "../app/globals.css"
+import "@/components/seasonal/seasonal.css"
 import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Work_Sans } from "next/font/google";
 import { Suspense } from "react";
-import ServerNavBar from "@/components/layout/ServerNavBar";
 import { ThemeProvider } from "@/components/Providers";
-import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
-import BackgroundAudio from "@/components/BackgroundAudio";
-import { InstallPrompt } from "@/components/pwa/InstallPrompt";
+import ScrollToTop from "@/components/ScrollToTop";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { PerformanceMonitor } from "@/components/performance/PerformanceMonitor";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo-config";
+import { getClusters } from "@/lib/i18n/clusters";
 
-// Using system fonts to avoid Google Fonts network dependency during build
+// Brand fonts (self-hosted by next/font at build time, no runtime Google request):
+// Playfair Display for headings, Work Sans for text (shared with the Youth site).
+const displayFont = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+const bodyFont = Work_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
 const fontVariables = {
-  sans: "--font-geist-sans",
-  mono: "--font-geist-mono",
+  sans: displayFont.variable,
+  mono: bodyFont.variable,
 };
 
 export const metadata: Metadata = {
@@ -42,9 +55,8 @@ export const metadata: Metadata = {
     ],
   },
   applicationName: 'ZoeHoliday',
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical / og:url here: every page sets its own, and a
+  // default of "/" would make any page that forgets it canonicalise to home.
   formatDetection: {
     email: true,
     address: true,
@@ -53,7 +65,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: "ZoeHoliday - Egypt Travel & Tours",
     title: "Egypt Travel & Tour Packages | ZoeHoliday - Pyramids, Nile & Ancient Temples",
     description: "Premium travel experiences in Egypt. Discover premium private tours of the Pyramids of Giza and luxury Nile cruises with our family-run business and expert local guides.",
@@ -99,25 +110,33 @@ export const metadata: Metadata = {
   },
   other: {
     'geo.region': 'EG',
-    'geo.placename': 'Cairo',
-    'geo.position': '30.0444;31.2357',
-    'ICBM': '30.0444, 31.2357',
+    // The office is in Luxor.
+    'geo.placename': 'Luxor',
+    'geo.position': '25.6872;32.6396',
+    'ICBM': '25.6872, 32.6396',
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#d4af37",
-  colorScheme: "dark light",
+  colorScheme: "dark", // the site is dark mode only
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // <html> is rendered once for every cluster, so its lang is set from the URL
+  // prefix (/de -> de-DE) before first paint instead of being "en" everywhere.
+  // Reading the request (headers()) here would make every page dynamic.
+  const clusterLangs = Object.fromEntries((await getClusters()).map((c) => [c.slug, c.hreflang]));
+  const langScript = `(function(){var m=${JSON.stringify(clusterLangs).replace(/</g, "\\u003c")};var s=location.pathname.split("/")[1];if(m[s])document.documentElement.lang=m[s];})();`;
+
   return (
-    <html lang="en" suppressHydrationWarning={true}>
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning={true}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: langScript }} />
         {/* DNS Prefetch & Preconnect for Performance */}
         <link rel="preconnect" href="https://dashboard.zoeholidays.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://dashboard.zoeholidays.com" />
@@ -137,13 +156,13 @@ export default function RootLayout({
 
         {/* Optimized: Only include most common iPhone/iPad splash screens */}
         {/* iPhone 14 Pro Max / 15 Pro Max */}
-        <link rel="apple-touch-startup-image" href="icons/apple-splash-1290-2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href="/icons/apple-splash-1290-2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
         {/* iPhone 14/15 Pro */}
-        <link rel="apple-touch-startup-image" href="icons/apple-splash-1179-2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href="/icons/apple-splash-1179-2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
         {/* iPhone 11 Pro / X / XS */}
-        <link rel="apple-touch-startup-image" href="icons/apple-splash-1125-2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href="/icons/apple-splash-1125-2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
         {/* iPad Pro 12.9" */}
-        <link rel="apple-touch-startup-image" href="icons/apple-splash-2048-2732.jpg" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+        <link rel="apple-touch-startup-image" href="/icons/apple-splash-2048-2732.jpg" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
 
         {/* Apple Touch Icons */}
         <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
@@ -162,16 +181,13 @@ export default function RootLayout({
         className={`antialiased relative ${fontVariables.sans} ${fontVariables.mono}`}
       >
         <ErrorBoundary>
-          <AuthProvider>
-            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-              <PerformanceMonitor />
-              <ServerNavBar />
-              <div className="pt-[70px]">{children}</div>
-              <BackgroundAudio />
-              <InstallPrompt />
-              <Toaster />
-            </ThemeProvider>
-          </AuthProvider>
+          {/* Dark mode only: forced, so a saved "light" choice or the OS setting cannot switch it */}
+          <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
+            <PerformanceMonitor />
+            <div className="pt-[70px]">{children}</div>
+            <ScrollToTop />
+            <Toaster />
+          </ThemeProvider>
         </ErrorBoundary>
       </body>
     </html>
